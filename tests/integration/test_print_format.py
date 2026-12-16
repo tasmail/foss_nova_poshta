@@ -21,7 +21,21 @@ def test_the_ttn_prints_a_delivery_note_with_and_without_transport_fields():
 	frappe.db.set_value(
 		"Delivery Note",
 		note.name,
-		{"driver_name": "", "vehicle_no": "AA0000AA", "lr_no": "TN-1", "lr_date": note.posting_date},
+		{
+			"driver_name": "<b>Вигаданий</b>",
+			"vehicle_no": "AA0000AA",
+			"lr_no": "TN-1",
+			"lr_date": note.posting_date,
+		},
 	)
 	html = render(note.name)
-	assert "AA0000AA" in html and "TN-1" in html
+	assert "AA0000AA" in html and "TN-1" in html and "&lt;b&gt;Вигаданий&lt;/b&gt;" in html
+
+
+def test_markup_in_an_address_prints_as_text():
+	note = world.delivery_note(world.sales_order())
+	frappe.db.set_value(
+		"Delivery Note", note.name, "address_display", "вул. &lt;img src=x onerror=alert(1)&gt;<br>Київ"
+	)
+	html = render(note.name)
+	assert "<img" not in html and "&lt;img src=x onerror=alert(1)&gt;" in html and "вул. " in html
