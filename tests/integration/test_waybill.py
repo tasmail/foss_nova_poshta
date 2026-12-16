@@ -194,3 +194,13 @@ def test_a_user_without_the_right_is_refused(ready):
 		np_shipment.create_waybill(ship.name)
 	with pytest.raises(frappe.PermissionError):
 		np_shipment.print_document(ship.name, "waybill")
+
+
+def test_a_sales_user_gets_the_account_order_defaults(ready):
+	from foss_nova_poshta.nova_poshta.doctype.nova_poshta_account.nova_poshta_account import order_defaults
+
+	frappe.db.set_value("Nova Poshta Account", world.COMPANY, "payment_control", 1)
+	frappe.set_user(make_user("np-sales-user@example.com", ["Sales User"]))
+	assert order_defaults("Sales Order", world.COMPANY) == {"payment_control": 1}
+	with pytest.raises(frappe.PermissionError):
+		order_defaults("Nova Poshta Account", world.COMPANY)
