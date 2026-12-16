@@ -1,5 +1,4 @@
 import frappe
-from frappe.utils.pdf import get_pdf
 
 from tests.integration import world
 
@@ -7,7 +6,7 @@ NAME = "Товарно-транспортна накладна"
 
 
 def render(name):
-	"""The print format body for a delivery note (CI has no built assets for the full print page)."""
+	"""The print format body for a delivery note (CI has no built assets for the print page or the PDF)."""
 	template = frappe.db.get_value("Print Format", NAME, "html")
 	return frappe.render_template(template, {"doc": frappe.get_doc("Delivery Note", name)})
 
@@ -26,4 +25,3 @@ def test_the_ttn_prints_a_delivery_note_with_and_without_transport_fields():
 	)
 	html = render(note.name)
 	assert "AA0000AA" in html and "TN-1" in html
-	assert get_pdf(html).startswith(b"%PDF")
