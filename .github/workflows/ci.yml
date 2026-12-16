@@ -91,13 +91,8 @@ jobs:
             bench get-app --skip-assets webshop --branch version-15
             bench --site test_site install-app payments
             bench --site test_site install-app webshop
-            # The cart block plugs into the Shop Delivery app. Until tasmail/foss_shop_delivery#2 is merged its code is on
-            # that pull request's branch; then on main.
-            SD_BRANCH=main
-            if git ls-remote --exit-code --heads https://github.com/tasmail/foss_shop_delivery s2-carrier-hook >/dev/null; then
-              SD_BRANCH=s2-carrier-hook
-            fi
-            bench get-app --skip-assets --branch "$SD_BRANCH" https://github.com/tasmail/foss_shop_delivery
+            # The cart block plugs into the Shop Delivery app.
+            bench get-app --skip-assets --branch main https://github.com/tasmail/foss_shop_delivery
             bench --site test_site install-app foss_shop_delivery
           fi
           bench get-app --skip-assets foss_nova_poshta "$GITHUB_WORKSPACE"
