@@ -20,8 +20,11 @@
 				}
 				if (frm.is_new() && !frm.doc.np_payment_control && frm.doc.company) {
 					// The account's default: payment control instead of cash on delivery.
-					frappe.db
-						.get_value("Nova Poshta Account", { company: frm.doc.company, enabled: 1 }, "payment_control")
+					frappe
+						.call({
+							method: "foss_nova_poshta.nova_poshta.doctype.nova_poshta_account.nova_poshta_account.order_defaults",
+							args: { doctype: frm.doctype, company: frm.doc.company },
+						})
 						.then((a) => a.message && a.message.payment_control && frm.set_value("np_payment_control", 1));
 				}
 			}
