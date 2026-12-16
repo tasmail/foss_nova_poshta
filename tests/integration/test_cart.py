@@ -43,6 +43,10 @@ def buyer(email, customer):
 			}
 		).insert(ignore_permissions=True)
 	world.build()
+	if not frappe.db.exists("Website Item", {"item_code": world.ITEM}):
+		from webshop.webshop.doctype.website_item.website_item import make_website_item
+
+		make_website_item(frappe.get_doc("Item", world.ITEM))
 	frappe.db.delete("Quotation", {"party_name": customer, "docstatus": 0})
 	quotation = frappe.get_doc(
 		{
