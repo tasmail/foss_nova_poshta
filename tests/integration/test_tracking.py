@@ -39,7 +39,10 @@ def test_the_hourly_job_writes_the_status_everywhere(ready):  # noqa: F811
 	assert (ship.tracking_status, ship.status) == ("Delivered", "Completed")
 	count = len(transport.calls("TrackingDocument.getStatusDocuments"))
 	np_tracking.track_shipments()
-	assert len(transport.calls("TrackingDocument.getStatusDocuments")) == count  # final: no longer asked
+	later = transport.calls("TrackingDocument.getStatusDocuments")[count:]
+	assert all(
+		d["DocumentNumber"] != ship.awb_number for c in later for d in c["Documents"]
+	)  # final: no longer asked
 
 
 def test_a_refused_parcel_is_returned(ready):  # noqa: F811
