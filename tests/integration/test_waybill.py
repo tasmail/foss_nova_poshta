@@ -159,10 +159,32 @@ def test_notes_of_different_recipients_are_refused(ready):
 
 
 def test_the_advance_is_subtracted_once_per_order(ready):
-	order = world.sales_order(rate=1000)
+	order = world.sales_order(rate=500, items_qty=2)
 	frappe.db.set_value("Sales Order", order.name, "advance_paid", 300)
-	ship = world.shipment(world.delivery_note(order), submit=False)
+	first, second = world.delivery_note(order, qty=1), world.delivery_note(order, qty=1)
+	ship = world.shipment(first, second, submit=False)
 	assert ship.np_cod_amount == 700
+
+
+def test_payment_control_collects_the_amount(ready):
+	transport, _ = ready
+	ship = world.shipment(world.delivery_note(world.sales_order(np_cod=0, np_payment_control=1)))
+	assert ship.np_cod_amount == 1000
+	np_shipment.create_waybill(ship.name)
+	(request,) = transport.calls("InternetDocument.save")
+	assert request["AfterpaymentOnGoodsCost"] == "1000" and "BackwardDeliveryData" not in request
+
+
+def test_the_form_prefill_gives_the_values_to_allowed_users_only(ready):
+	from erpnext.stock.doctype.delivery_note.delivery_note import make_shipment
+
+	draft = make_shipment(world.delivery_note(world.sales_order()).name)
+	values = np_shipment.prefill(frappe.as_json(draft.as_dict()))
+	assert values["service_provider"] == "Nova Poshta" and values["np_branch"] == world.BRANCH_B
+	assert values["np_cod_amount"] == 1000
+	frappe.set_user(make_user("np-sales-user@example.com", ["Sales User"]))
+	with pytest.raises(frappe.PermissionError):
+		np_shipment.prefill(frappe.as_json(draft.as_dict()))
 
 
 def test_a_user_without_the_right_is_refused(ready):

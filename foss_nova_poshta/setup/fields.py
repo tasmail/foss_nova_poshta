@@ -127,7 +127,7 @@ INPUT_FIELDNAMES = (
 
 
 def custom_fields():
-	sales_order = _input_fields("shipping_rule") + [
+	sales_order = _input_fields("named_place") + [
 		_result(
 			"np_waybill_number", "Waybill number", insert_after="np_payment_control", in_standard_filter=1
 		),
@@ -155,10 +155,10 @@ def custom_fields():
 		{
 			"fieldname": "np_cod_amount",
 			"fieldtype": "Currency",
-			"label": "Amount to collect, UAH",
+			"label": "Amount to collect",
 			"insert_after": "np_payment_method",
 			"allow_on_submit": 1,
-			"description": "The delivery notes minus the advance paid on their sales orders.",
+			"description": "The delivery notes minus the advance paid on their sales orders, in the company currency.",
 		},
 		_result("np_status_code", "Nova Poshta status code", insert_after="np_cod_amount"),
 		_result("np_last_checked", "Status checked at", "Datetime", insert_after="np_status_code"),
@@ -172,7 +172,7 @@ def custom_fields():
 	]
 	return {
 		"Sales Order": sales_order,
-		"Quotation": _input_fields("shipping_rule"),
+		"Quotation": _input_fields("named_place"),
 		"Shipping Rule": [
 			{
 				"fieldname": "np_delivery",

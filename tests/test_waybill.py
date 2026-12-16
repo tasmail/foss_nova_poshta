@@ -125,6 +125,7 @@ def test_an_empty_description_gets_a_neutral_one():
 		({"sender": {"contact_ref": ""}}, "Load the sender"),
 		({"sender": {"branch_ref": ""}}, "sender branch"),
 		({"cod": 1, "payment_control": 1}, "not both"),
+		({"cod": 0, "payment_control": 1, "cod_amount": 0}, "Payment control needs"),
 		({"cost": 0}, "declared value"),
 		({"parcels": []}, "at least one parcel"),
 		({"parcels": [{"weight": 0}], "box": {}}, "weight"),
