@@ -75,8 +75,8 @@ Cash on delivery,Накладений платіж
 Payment control,Контроль оплати
 Waybill number,Номер накладної
 Delivery status,Статус доставки
-"Amount to collect, UAH","Сума до сплати одержувачем, грн"
-The delivery notes minus the advance paid on their sales orders.,Сума видаткових накладних мінус аванс за їхніми замовленнями.
+Amount to collect,Сума до сплати одержувачем
+"The delivery notes minus the advance paid on their sales orders, in the company currency.","Сума видаткових накладних мінус аванс за їхніми замовленнями, у валюті компанії."
 Nova Poshta status code,Код статусу Нової Пошти
 Status checked at,Статус перевірено
 Nova Poshta delivery,Доставка Новою Поштою
@@ -117,3 +117,4 @@ This branch is closed. Choose another one.,Це відділення закри�
 "The branch type does not match the delivery: choose a branch or a parcel locker.","Тип відділення не відповідає доставці: оберіть відділення або поштомат."
 Nova Poshta did not return the PDF. Try again in a few minutes.,Нова Пошта не повернула PDF. Спробуйте ще раз за кілька хвилин.
 Update status,Оновити статус
+Payment control needs an amount to collect greater than 0.,Для контролю оплати сума до сплати має бути більшою за 0.
