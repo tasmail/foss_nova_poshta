@@ -53,7 +53,8 @@ himself; it is never written into a chat, a file or a command line. Every waybil
 1. Add the Nova Poshta Shipping Rule to the shop's shipping rules (with the country of the test addresses). Sign in as a
    test customer, add an item, open the cart and choose the Nova Poshta rule in the "Delivery" block: the Nova Poshta
    block opens under it, with the recipient and phone of the customer's contact (1280 and 375 px wide, Ukrainian and
-   English). With another rule it is hidden.
+   English). Every text of the block and every field label is in the site's language, and the labels stay visible
+   when a field is filled. With another rule it is hidden.
 2. Type two letters of a city, pick it, pick a branch (or a parcel locker, or the door and an address), the recipient and
    the phone, "Save delivery". **key**: the carrier's estimated cost is shown below. A Latin name or a foreign phone is
    refused; changing the branch after saving disables "Place order" until the block is saved again.
@@ -65,6 +66,7 @@ himself; it is never written into a chat, a file or a command line. Every waybil
 ## 6. Consignment note print
 
 1. On a submitted Delivery Note: Print, choose "Товарно-транспортна накладна": supplier, consignee, payer, date, number,
-   items and total, the signature lines, with the site's Letter Head.
+   items and total, the signature lines, with the header and footer of the site's Letter Head ("No Letterhead" hides
+   them). The addresses are one line each, without empty parts or doubled commas.
 2. Fill the transporter, the vehicle number and the transport document number and date on the Delivery Note: they appear
    in the print. PDF download works.

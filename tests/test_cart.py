@@ -84,3 +84,16 @@ def test_the_recipient_is_stored_as_a_waybill_takes_it():
 		"Вигаданенко Петро",
 		"380500000002",
 	)
+
+
+def test_every_text_of_the_cart_script_is_sent_translated():
+	import csv
+	import re
+	from pathlib import Path
+
+	app = Path(cart.__file__).parents[1]
+	script = (app / "public" / "js" / "np_cart.js").read_text(encoding="utf-8")
+	used = set(re.findall(r'\b(?:t|field)\(\s*"([^"]+)"', script))
+	assert used == set(cart.CART_TEXTS)
+	translated = {row[0] for row in csv.reader((app / "translations" / "uk.csv").open(encoding="utf-8"))}
+	assert set(cart.CART_TEXTS) <= translated

@@ -43,12 +43,12 @@ def test_another_error_shows_the_carrier_text_and_never_the_key():
 	transport = FakeTransport({"A.b": failure("API key expired", codes=["20000201204"])})
 	with pytest.raises(NovaPoshtaError) as caught:
 		Client(FAKE_KEY, transport=transport).call("A", "b")
-	assert caught.value.message == "Nova Poshta: API key expired"
+	assert caught.value.message == "API key expired"
 	assert FAKE_KEY not in str(caught.value)
 
 
 def test_an_error_without_text():
-	assert error_from_answer({"success": False}).message == "Nova Poshta: Nova Poshta refused the request."
+	assert error_from_answer({"success": False}).message == "Nova Poshta refused the request."
 
 
 def test_a_broken_answer_asks_to_retry():
@@ -122,4 +122,4 @@ def test_the_http_transport_turns_network_failures_into_a_retry(monkeypatch, fai
 
 
 def test_errors_given_as_a_dict():
-	assert error_from_answer({"errors": {"0": "Bad weight"}}).message == "Nova Poshta: Bad weight"
+	assert error_from_answer({"errors": {"0": "Bad weight"}}).message == "Bad weight"

@@ -3,6 +3,25 @@
 from foss_nova_poshta.np_api.client import NovaPoshtaError
 from foss_nova_poshta.np_api.waybill import TO_DOOR, check_branch, check_recipient_name, normalize_phone
 
+# Every text of the cart script (`public/js/np_cart.js`): a website page does not carry the app's translations, so
+# `get_delivery` sends them translated with the block.
+CART_TEXTS = (
+	"Nova Poshta delivery",
+	"Delivery type",
+	"To branch",
+	"To parcel locker",
+	"To the door",
+	"City",
+	"Branch",
+	"Branch number",
+	"Street",
+	"House",
+	"Flat",
+	"Recipient",
+	"Recipient phone",
+	"Save delivery",
+	"Nova Poshta's own delivery cost for this order is about {0} UAH; it is paid as the delivery terms say.",
+)
 MIN_QUERY = 2
 MAX_ROWS = 20
 WRITABLE = (

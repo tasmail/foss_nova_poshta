@@ -90,6 +90,12 @@ def test_the_buyer_writes_only_the_delivery_of_their_own_cart(ready):  # noqa: F
 	bob, bob_cart = buyer("np-bob@example.com", "NP Test Bob")
 	frappe.set_user(alice)
 	assert np_cart.get_delivery()["np_recipient_name"] == "NP Test Alice"  # from the cart's contact
+	# a website page has no app translations: they come with the block
+	lang, frappe.local.lang = frappe.local.lang, "uk"
+	try:
+		assert np_cart.get_delivery()["messages"]["Save delivery"] == "Зберегти доставку"
+	finally:
+		frappe.local.lang = lang
 	state = np_cart.save_delivery(frappe.as_json({**VALUES, "party_name": "NP Test Bob", "grand_total": 1}))
 	assert state["complete"] and state["np_rule"] and state["branch_label"]
 	frappe.set_user("Administrator")
