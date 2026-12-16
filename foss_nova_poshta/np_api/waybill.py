@@ -163,7 +163,9 @@ def build_save(sender, recipient, shipment):
 		properties["BackwardDeliveryData"] = [
 			{"PayerType": "Recipient", "CargoType": "Money", "RedeliveryString": str(amount)}
 		]
-	if shipment.get("payment_control") and amount > 0:
+	if shipment.get("payment_control"):
+		if amount <= 0:
+			raise NovaPoshtaError("Payment control needs an amount to collect greater than 0.")
 		properties["AfterpaymentOnGoodsCost"] = str(amount)
 	return properties
 

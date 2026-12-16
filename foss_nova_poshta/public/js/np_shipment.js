@@ -18,6 +18,26 @@
 		});
 	}
 
+	function add_buttons(frm) {
+		const group = __("Nova Poshta");
+		if (!frm.doc.awb_number) {
+			frm.add_custom_button(__("Create waybill"), () => call(frm, "create_waybill"), group);
+			return;
+		}
+		frm.add_custom_button(__("Print waybill"), () => open_pdf(frm, "waybill"), group);
+		frm.add_custom_button(__("Print sticker"), () => open_pdf(frm, "sticker"), group);
+		if ((frm.doc.np_status_code || "1") === "1") {
+			frm.add_custom_button(
+				__("Delete waybill"),
+				() =>
+					frappe.confirm(__("Delete the Nova Poshta waybill {0}?", [frm.doc.awb_number]), () =>
+						call(frm, "delete_waybill")
+					),
+				group
+			);
+		}
+	}
+
 	frappe.ui.form.on("Shipment", {
 		setup(frm) {
 			frm.set_query("np_branch", () => ({
@@ -38,23 +58,8 @@
 			const np = frm.doc.service_provider === "Nova Poshta";
 			frm.toggle_display("np_section", np || frm.doc.docstatus === 0);
 			if (!np || frm.doc.docstatus !== 1) return;
-			const group = __("Nova Poshta");
-			if (!frm.doc.awb_number) {
-				frm.add_custom_button(__("Create waybill"), () => call(frm, "create_waybill"), group);
-				return;
-			}
-			frm.add_custom_button(__("Print waybill"), () => open_pdf(frm, "waybill"), group);
-			frm.add_custom_button(__("Print sticker"), () => open_pdf(frm, "sticker"), group);
-			if ((frm.doc.np_status_code || "1") === "1") {
-				frm.add_custom_button(
-					__("Delete waybill"),
-					() =>
-						frappe.confirm(__("Delete the Nova Poshta waybill {0}?", [frm.doc.awb_number]), () =>
-							call(frm, "delete_waybill")
-						),
-					group
-				);
-			}
+			// No Nova Poshta button while the app is switched off in Nova Poshta Settings.
+			frappe.db.get_single_value("Nova Poshta Settings", "enabled").then((on) => on && add_buttons(frm));
 		},
 		np_city(frm) {
 			frm.set_value("np_branch", "");

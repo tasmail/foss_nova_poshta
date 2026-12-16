@@ -111,7 +111,7 @@ def build():
 	return company_address, customer_address
 
 
-def sales_order(rate=1000, submit=True, **fields):
+def sales_order(rate=1000, submit=True, items_qty=1, **fields):
 	company_address, customer_address = build()
 	doc = frappe.get_doc(
 		{
@@ -126,7 +126,7 @@ def sales_order(rate=1000, submit=True, **fields):
 			"customer_address": customer_address,
 			"shipping_address_name": customer_address,
 			"shipping_rule": RULE,
-			"items": [{"item_code": ITEM, "qty": 1, "rate": rate}],
+			"items": [{"item_code": ITEM, "qty": items_qty, "rate": rate}],
 			**ORDER_FIELDS,
 			**fields,
 		}
@@ -136,11 +136,14 @@ def sales_order(rate=1000, submit=True, **fields):
 	return doc
 
 
-def delivery_note(order):
+def delivery_note(order, qty=None):
 	from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
 
 	doc = make_delivery_note(order.name)
 	doc.company_address = order.company_address
+	if qty:
+		for row in doc.items:
+			row.qty = qty
 	doc.insert(ignore_permissions=True)
 	doc.submit()
 	return doc

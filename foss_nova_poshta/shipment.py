@@ -77,7 +77,8 @@ def fill(doc):
 	advances = {
 		o: flt(frappe.db.get_value("Sales Order", o, "advance_paid")) for o in {n[1] for n in notes} if o
 	}
-	doc.np_cod_amount = max(waybill.cod_amount(notes, advances), 0) if doc.np_cod else 0
+	collect = doc.np_cod or doc.np_payment_control
+	doc.np_cod_amount = max(waybill.cod_amount(notes, advances), 0) if collect else 0
 
 
 def before_validate(doc, method=None):
@@ -92,6 +93,8 @@ def prefill(doc):
 	"""The form of a new shipment made from a delivery note: the values `fill` would set, before the first save."""
 	doc = frappe.get_doc(frappe.parse_json(doc))
 	frappe.has_permission("Shipment", "create", throw=True)
+	for row in doc.get("shipment_delivery_note") or []:
+		frappe.has_permission("Delivery Note", "read", row.delivery_note, throw=True)
 	fill(doc)
 	if doc.service_provider != NP:
 		return {}
@@ -133,16 +136,17 @@ def _load(shipment, right):
 	return doc
 
 
-def _value_in_uah(doc):
+def _uah_rate(doc):
+	"""Amounts of the shipment are in the company currency; the carrier takes UAH."""
 	currency = frappe.get_cached_value("Company", doc.pickup_company, "default_currency")
 	if currency in (None, "UAH"):
-		return flt(doc.value_of_goods)
+		return 1.0
 	from erpnext.setup.utils import get_exchange_rate
 
 	rate = flt(get_exchange_rate(currency, "UAH", nowdate()))
 	if not rate:
 		frappe.throw(_("Set the exchange rate from {0} to UAH.").format(currency))
-	return flt(doc.value_of_goods) * rate
+	return rate
 
 
 def _payload(doc, account):
@@ -174,12 +178,13 @@ def _payload(doc, account):
 		"phone": doc.np_recipient_phone,
 	}
 	date = max(getdate(doc.pickup_date or nowdate()), getdate(nowdate()))
+	rate = _uah_rate(doc)
 	shipment = {
 		"payer": doc.np_payer,
 		"payment_method": doc.np_payment_method,
 		"cargo_type": account.cargo_type,
 		"description": doc.description_of_content,
-		"cost": _value_in_uah(doc),
+		"cost": flt(doc.value_of_goods) * rate,
 		"date": date.strftime("%d.%m.%Y"),
 		"parcels": [p.as_dict() for p in doc.shipment_parcel],
 		"box": {
@@ -190,7 +195,7 @@ def _payload(doc, account):
 		},
 		"cod": doc.np_cod,
 		"payment_control": doc.np_payment_control,
-		"cod_amount": doc.np_cod_amount,
+		"cod_amount": flt(doc.np_cod_amount) * rate,
 	}
 	return waybill.build_save(sender, recipient, shipment)
 
@@ -207,7 +212,8 @@ def _set_on_orders(doc, values):
 @frappe.whitelist()
 def create_waybill(shipment):
 	doc = _load(shipment, "write")
-	if doc.awb_number:
+	# The row lock makes a second click wait for the first one and then see its waybill: never two waybills.
+	if frappe.db.get_value("Shipment", doc.name, "awb_number", for_update=True):
 		frappe.throw(_("This shipment already has a waybill."))
 	account = frappe_glue.account_for_company(doc.pickup_company)
 	client = frappe_glue.client_for(account)
