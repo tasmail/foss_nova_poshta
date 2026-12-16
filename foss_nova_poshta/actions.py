@@ -7,7 +7,10 @@ from frappe.utils import flt, nowdate
 from foss_nova_poshta import frappe_glue
 from foss_nova_poshta.np_api import services, waybill
 from foss_nova_poshta.np_api.client import NovaPoshtaError
-from foss_nova_poshta.shipment import NP, _load
+from foss_nova_poshta.shipment import NP, _load, _uah_rate
+
+# Stored, not shown through a translation: the same language as the carrier's return status that replaces it.
+RETURN_REQUESTED = "Повернення замовлено"
 
 
 @frappe.whitelist()
@@ -85,15 +88,19 @@ def estimate(doctype, name):
 	frappe_glue.require_enabled()
 	company = doc.company if doctype == "Sales Order" else doc.pickup_company
 	account = frappe_glue.account_for_company(company)
+	# Amounts below are in the company currency, as on the waybill; the carrier takes UAH.
+	rate = _uah_rate(frappe._dict(pickup_company=company))
 	if doctype == "Sales Order":
 		weight = flt(doc.total_net_weight) or flt(account.box_weight)
 		seats, cost = 1, flt(doc.base_grand_total)
-		cod = cost - flt(doc.advance_paid) if doc.np_cod else 0
+		advance = flt(doc.advance_paid) * flt(doc.conversion_rate or 1)
+		cod = waybill.cod_amount([(cost, doc.name)], {doc.name: advance}) if doc.np_cod else 0
 	else:
 		weight = flt(doc.total_weight)
 		seats = sum(max(int(p.count or 1), 1) for p in doc.shipment_parcel) or 1
 		cost = flt(doc.value_of_goods)
 		cod = flt(doc.np_cod_amount) if doc.np_cod else 0
+	cost, cod = cost * rate, cod * rate
 	try:
 		return services.estimate(
 			frappe_glue.client_for(account),
@@ -124,6 +131,6 @@ def create_return(shipment):
 	except NovaPoshtaError as error:
 		frappe_glue.throw(error)
 	doc.db_set(
-		{"np_return_number": order["number"], "np_return_status": _("Return requested"), "np_return_code": ""}
+		{"np_return_number": order["number"], "np_return_status": RETURN_REQUESTED, "np_return_code": ""}
 	)
 	return {"number": order["number"]}
