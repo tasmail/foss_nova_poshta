@@ -37,10 +37,13 @@ def _cart():
 def _state(quotation):
 	values = {field: quotation.get(field) or "" for field in cart.WRITABLE}
 	# A new block starts with the recipient of the cart's contact; it is saved with the block.
-	if not values["np_recipient_name"] and quotation.contact_person:
+	person = quotation.contact_person or frappe.db.get_value(
+		"Contact", {"email_id": quotation.contact_email or frappe.session.user}
+	)
+	if not values["np_recipient_name"] and person:
 		contact = frappe.db.get_value(
 			"Contact",
-			quotation.contact_person,
+			person,
 			["first_name", "last_name", "mobile_no", "phone"],
 			as_dict=True,
 		)
