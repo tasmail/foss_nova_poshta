@@ -7,7 +7,7 @@ from foss_nova_poshta.np_api.waybill import TO_DOOR, check_branch, check_recipie
 # `get_delivery` sends them translated with the block.
 CART_TEXTS = (
 	"Nova Poshta delivery",
-	"Delivery",
+	"Delivery type",
 	"To branch",
 	"To parcel locker",
 	"To the door",

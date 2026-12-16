@@ -52,14 +52,20 @@ def test_the_ttn_carries_the_letter_head_unless_it_is_switched_off():
 				"letter_head_name": head,
 				"source": "HTML",
 				"content": "<p>NP Test Header</p>",
+				"footer_source": "HTML",
+				"footer": "<p>NP Test Footer</p>",
 			}
 		).insert()
 	note = world.delivery_note(world.sales_order())
 	print_format = frappe.get_doc("Print Format", NAME)
 	html = get_rendered_template(note, print_format=print_format, no_letterhead=0, letterhead=head)
-	assert "NP Test Header" in html and "ТОВАРНО-ТРАНСПОРТНА НАКЛАДНА" in html
+	assert "NP Test Header" in html and "NP Test Footer" in html and "ТОВАРНО-ТРАНСПОРТНА НАКЛАДНА" in html
 	html = get_rendered_template(note, print_format=print_format, no_letterhead=1, letterhead=head)
-	assert "NP Test Header" not in html and "ТОВАРНО-ТРАНСПОРТНА НАКЛАДНА" in html
+	assert (
+		"NP Test Header" not in html
+		and "NP Test Footer" not in html
+		and "ТОВАРНО-ТРАНСПОРТНА НАКЛАДНА" in html
+	)
 
 
 def test_an_address_prints_on_one_line_without_empty_parts():

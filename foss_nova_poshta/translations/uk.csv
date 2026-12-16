@@ -63,6 +63,7 @@ The chosen sender does not belong to this key.,Обраний відправни
 "The recipient's Nova Poshta branch was not found. Check that the branch is open and choose another one if it is not.","Відділення одержувача Нової Пошти не знайдено. Перевірте, чи працює відділення, і за потреби оберіть інше."
 "Nova Poshta does not answer now. Nothing was changed; try again in a few minutes.","Нова Пошта зараз не відповідає. Нічого не змінено; спробуйте ще раз за кілька хвилин."
 Delivery,Доставка
+Delivery type,Спосіб доставки
 To branch,До відділення
 To parcel locker,До поштомата
 To the door,Кур'єром за адресою

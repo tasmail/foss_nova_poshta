@@ -66,7 +66,7 @@ himself; it is never written into a chat, a file or a command line. Every waybil
 ## 6. Consignment note print
 
 1. On a submitted Delivery Note: Print, choose "Товарно-транспортна накладна": supplier, consignee, payer, date, number,
-   items and total, the signature lines, with the site's Letter Head ("No Letterhead" hides it). The addresses are one
-   line each, without empty parts or doubled commas.
+   items and total, the signature lines, with the header and footer of the site's Letter Head ("No Letterhead" hides
+   them). The addresses are one line each, without empty parts or doubled commas.
 2. Fill the transporter, the vehicle number and the transport document number and date on the Delivery Note: they appear
    in the print. PDF download works.

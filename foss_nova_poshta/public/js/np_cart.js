@@ -13,7 +13,7 @@ $(() => {
 	let $block = null;
 
 	function field(label, control) {
-		return `<div class="form-group"><label class="small text-muted mb-1">${t(label)}</label>${control}</div>`;
+		return `<label class="form-group d-block"><span class="small text-muted d-block mb-1">${t(label)}</span>${control}</label>`;
 	}
 
 	function build() {
@@ -21,7 +21,7 @@ $(() => {
 		<div class="np-cart" style="display: none">
 			<h6 class="mb-3">${t("Nova Poshta delivery")}</h6>
 			${field(
-				"Delivery",
+				"Delivery type",
 				`<select class="form-control np-service">
 					<option value="To branch">${t("To branch")}</option>
 					<option value="To parcel locker">${t("To parcel locker")}</option>
