@@ -17,21 +17,25 @@ def sync_directories():
 	client = frappe_glue.client_for(account)
 	include_lockers = bool(frappe.db.get_single_value("Nova Poshta Settings", "include_parcel_lockers"))
 
-	_write("Nova Poshta City", directories.CITY_FIELDS, directories.city_rows(client))
+	city_rows = list(directories.city_rows(client))
+	if not city_rows:
+		return  # an empty answer is not a country without cities: keep what is stored
+	_write("Nova Poshta City", directories.CITY_FIELDS, city_rows)
 	cities = set(frappe.get_all("Nova Poshta City", pluck="name"))
-	branches = (row for row in directories.branch_rows(client, include_lockers) if row["city"] in cities)
-	_write("Nova Poshta Branch", directories.BRANCH_FIELDS, branches, disable_missing=True)
+	branches = [row for row in directories.branch_rows(client, include_lockers) if row["city"] in cities]
+	scope = directories.disable_scope(branches, include_lockers)
+	_write("Nova Poshta Branch", directories.BRANCH_FIELDS, branches, disable_types=scope)
 
 	frappe.db.set_single_value("Nova Poshta Settings", "last_directory_sync", now_datetime())
 	frappe.db.commit()
 
 
-def _write(doctype, fields, rows, disable_missing=False):
+def _write(doctype, fields, rows, disable_types=None):
 	existing = {
 		row.pop("name"): row for row in frappe.get_all(doctype, fields=["name", *fields], limit_page_length=0)
 	}
 	inserts, updates, missing = directories.plan_sync(
-		existing, list(rows), fields, disable_missing=disable_missing
+		existing, list(rows), fields, disable_missing=disable_types is not None, disable_types=disable_types
 	)
 	now = now_datetime()
 	columns = ["name", *fields, "creation", "modified", "owner", "modified_by", "docstatus"]

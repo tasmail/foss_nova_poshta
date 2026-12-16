@@ -65,13 +65,23 @@ def branch_rows(client, include_parcel_lockers=True):
 			}
 
 
-def plan_sync(existing, incoming, fields, *, disable_missing=False):
+def disable_scope(rows, include_parcel_lockers):
+	"""The branch types whose stored branches may be disabled when missing: the types the carrier answered with at least
+	one row (an empty answer for a type is not taken as "every branch closed"), and the parcel lockers when they are no
+	longer offered."""
+	scope = {row["branch_type"] for row in rows}
+	if not include_parcel_lockers:
+		scope.add(PARCEL_LOCKER)
+	return scope
+
+
+def plan_sync(existing, incoming, fields, *, disable_missing=False, disable_types=None):
 	"""What to write so that the stored rows match the answer.
 
 	`existing` maps a name to a dict of `fields` as stored; `incoming` is an iterable of rows with "name" and `fields`.
 	Returns `(inserts, updates, missing)`: rows to insert, `(name, changed fields)` pairs to update, and with
 	`disable_missing` the names that are stored, not yet disabled, and gone from the answer (never deleted: old documents
-	link to them).
+	link to them); with `disable_types`, only stored rows of those `branch_type`s are disabled.
 	"""
 	inserts, updates, seen = [], [], set()
 	for row in incoming:
@@ -89,7 +99,11 @@ def plan_sync(existing, incoming, fields, *, disable_missing=False):
 	missing = []
 	if disable_missing:
 		missing = sorted(
-			name for name, stored in existing.items() if name not in seen and not stored.get("disabled")
+			name
+			for name, stored in existing.items()
+			if name not in seen
+			and not stored.get("disabled")
+			and (disable_types is None or stored.get("branch_type") in disable_types)
 		)
 	return inserts, updates, missing
 

@@ -55,7 +55,7 @@ def test_the_sync_writes_cities_and_branches_and_disables_what_is_gone():
 
 def test_load_sender_stores_the_sender_and_never_returns_the_key():
 	enable()
-	make_account()
+	make_account(pickup_from="09:00:00", pickup_to="17:00:00")
 	use_transport()
 	answer = nova_poshta_account.load_sender(COMPANY)
 	assert answer == {"loaded": 1}
@@ -104,3 +104,19 @@ def test_the_sender_branch_must_be_in_the_sender_city():
 	jobs.sync_directories()
 	with pytest.raises(frappe.ValidationError):
 		make_account(sender_city="00000000-0000-4000-8000-000000000102", sender_branch=LOCKER)
+
+
+def test_an_empty_answer_keeps_the_stored_directories():
+	enable()
+	make_account()
+	use_transport()
+	jobs.sync_directories()
+	answers = directory_answers()
+	answers["Address.getWarehouses"] = {"success": True, "data": []}
+	use_transport(answers)
+	jobs.sync_directories()
+	assert frappe.db.count("Nova Poshta Branch", {"disabled": 0}) == 4
+	answers["Address.getCities"] = {"success": True, "data": []}
+	use_transport(answers)
+	jobs.sync_directories()
+	assert frappe.db.count("Nova Poshta City") >= 2
