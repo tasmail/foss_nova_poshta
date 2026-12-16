@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- M6: the Print Format "Товарно-транспортна накладна" of the Delivery Note.
+
 - M5: the Nova Poshta block of the Webshop cart (city and branch search, the one write on the buyer's own cart, the
   carrier's estimate as information) and the server-side check that refuses an incomplete order; CI runs with and
   without the shop.

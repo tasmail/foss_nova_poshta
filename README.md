@@ -51,6 +51,11 @@ standard ERPNext documents.
   branch of that city or the address, the recipient and the phone, and shows the carrier's own cost as information (the
   price the buyer pays is the rule's). The block saves only the delivery fields of the buyer's own cart; the order cannot
   be placed while they are missing (a check on the server). The cart script loads on the cart page only.
+- **Consignment note print.** A Print Format "Товарно-транспортна накладна" of the Delivery Note (Jinja, the standard
+  Letter Head and Print Style): supplier, consignee, payer, the date, the number, the item table with batches or serial
+  numbers when present, the total, the transport fields of the Delivery Note when filled (transporter, driver, vehicle,
+  transport document number and date) and the signature lines. It is a simplified layout; it does not claim to be an
+  officially approved form.
 
 How to check it on a test site: `docs/qa-test.md`.
 
