@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import get_time
 
 from foss_nova_poshta import frappe_glue
 from foss_nova_poshta.np_api.client import NovaPoshtaError
@@ -23,7 +24,7 @@ class NovaPoshtaAccount(Document):
 			city = frappe.db.get_value("Nova Poshta Branch", self.sender_branch, "city")
 			if city != self.sender_city:
 				frappe.throw(_("The sender branch is not in the sender city."))
-		if self.pickup_from and self.pickup_to and str(self.pickup_to) <= str(self.pickup_from):
+		if self.pickup_from and self.pickup_to and get_time(self.pickup_to) <= get_time(self.pickup_from):
 			frappe.throw(_("Pickup to must be later than pickup from."))
 
 
