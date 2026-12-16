@@ -162,6 +162,13 @@ def custom_fields():
 		},
 		_result("np_status_code", "Nova Poshta status code", insert_after="np_cod_amount"),
 		_result("np_last_checked", "Status checked at", "Datetime", insert_after="np_status_code"),
+		_result(
+			"np_registry_number", "Registry number", insert_after="np_last_checked", in_standard_filter=1
+		),
+		_result("np_registry_ref", "Registry reference", insert_after="np_registry_number", hidden=1),
+		_result("np_return_number", "Return number", insert_after="np_registry_ref"),
+		_result("np_return_status", "Return status", insert_after="np_return_number"),
+		_result("np_return_code", "Return status code", insert_after="np_return_status", hidden=1),
 	]
 	return {
 		"Sales Order": sales_order,

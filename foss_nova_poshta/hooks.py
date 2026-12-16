@@ -24,6 +24,8 @@ doctype_js = {
 	"Shipment": "public/js/np_shipment.js",
 }
 
+doctype_list_js = {"Shipment": "public/js/np_shipment_list.js"}
+
 doc_events = {
 	"Shipment": {
 		"before_validate": "foss_nova_poshta.shipment.before_validate",

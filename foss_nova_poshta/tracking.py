@@ -54,32 +54,89 @@ def apply(doc, state):
 		return
 	if result:
 		values.update({"tracking_status": result["tracking_status"], "status": result["status"]})
+		if (
+			result["tracking_status"] == tracking.RETURNED
+			and state.get("return_number")
+			and not doc.np_return_number
+		):
+			values["np_return_number"] = state["return_number"]
 	doc.db_set(values, update_modified=False)
 	_set_on_orders(doc, {"np_status": state["text"]})
 
 
+def open_returns():
+	"""Shipments whose return is under way: a return order or waybill that is not final, or a refused parcel whose
+	return waybill number the carrier has not given yet (asked for 30 days after the pickup date)."""
+	rows = frappe.get_all(
+		"Shipment",
+		filters={"docstatus": 1, "service_provider": NP, "awb_number": ["is", "set"], "status": "Completed"},
+		fields=[
+			"name",
+			"pickup_company",
+			"awb_number",
+			"pickup_date",
+			"tracking_status",
+			"np_return_number",
+			"np_return_code",
+		],
+		limit_page_length=0,
+	)
+	recent = add_days(nowdate(), -30)
+	out = []
+	for r in rows:
+		if r.np_return_number:
+			result = tracking.outcome(r.np_return_code)
+			if not (r.np_return_code and result and result["final"]):
+				out.append(r)
+		elif r.tracking_status == tracking.RETURNED and str(r.pickup_date) >= recent:
+			out.append(r)
+	return out
+
+
+def _return_asks(row):
+	"""Which number to ask about a return: the original waybill until the carrier names the return waybill."""
+	if not row.np_return_number or not row.np_return_number.isdigit():
+		return row.awb_number
+	return row.np_return_number
+
+
+def apply_return(doc, asked, state):
+	if asked == doc.awb_number:
+		if state.get("return_number"):
+			doc.db_set(
+				{"np_return_number": state["return_number"], "np_return_code": ""}, update_modified=False
+			)
+		return
+	doc.db_set({"np_return_status": state["text"], "np_return_code": state["code"]}, update_modified=False)
+
+
 def track_shipments():
-	"""Hourly: every open shipment, 100 numbers per call, per account."""
+	"""Hourly: every open shipment and every return under way, 100 numbers per call, per account."""
 	if not frappe_glue.enabled():
 		return
 	by_company = {}
 	for row in open_shipments():
-		by_company.setdefault(row.pickup_company, []).append(row)
-	for company, rows in by_company.items():
+		by_company.setdefault(row.pickup_company, ([], []))[0].append(row)
+	for row in open_returns():
+		by_company.setdefault(row.pickup_company, ([], []))[1].append(row)
+	for company, (rows, returns) in by_company.items():
 		name = frappe.db.get_value("Nova Poshta Account", {"company": company, "enabled": 1})
 		if not name:
 			continue
 		account = frappe.get_doc("Nova Poshta Account", name)
+		numbers = list(dict.fromkeys([r.awb_number for r in rows] + [_return_asks(r) for r in returns]))
 		try:
-			states = tracking.track(
-				frappe_glue.client_for(account), [r.awb_number for r in rows], account.sender_phone
-			)
+			states = tracking.track(frappe_glue.client_for(account), numbers, account.sender_phone)
 		except NovaPoshtaError as error:
 			frappe.log_error(title="Nova Poshta tracking", message=error.message)
 			continue
 		for row in rows:
 			if row.awb_number in states:
 				apply(frappe.get_doc("Shipment", row.name), states[row.awb_number])
+		for row in returns:
+			asked = _return_asks(row)
+			if asked in states:
+				apply_return(frappe.get_doc("Shipment", row.name), asked, states[asked])
 		frappe.db.commit()
 
 

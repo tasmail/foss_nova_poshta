@@ -1,0 +1,21 @@
+{
+ "success": true,
+ "data": [
+  {
+   "NonCash": true,
+   "City": "Вигадане",
+   "Counterparty": "ФОП Вигаданий Іван",
+   "ContactPerson": "Вигаданий Іван",
+   "Address": "м. Вигадане, вул. Вигадана, 1",
+   "Phone": "380000000001",
+   "Ref": "00000000-0000-4000-8000-000000000601"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": [],
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

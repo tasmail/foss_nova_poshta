@@ -1,0 +1,21 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Cost": 97.5,
+   "CostRedelivery": 50,
+   "AssessedCost": 1500
+  }
+ ],
+ "errors": [],
+ "warnings": [
+  "DateTime is set to current"
+ ],
+ "info": [],
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [
+  "30000200880"
+ ],
+ "infoCodes": []
+}

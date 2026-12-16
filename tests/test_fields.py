@@ -1,6 +1,16 @@
 from foss_nova_poshta.setup.fields import INPUT_FIELDNAMES, custom_fields
 
-RESULTS = {"np_waybill_number", "np_status", "np_status_code", "np_last_checked"}
+RESULTS = {
+	"np_waybill_number",
+	"np_status",
+	"np_status_code",
+	"np_last_checked",
+	"np_registry_number",
+	"np_registry_ref",
+	"np_return_number",
+	"np_return_status",
+	"np_return_code",
+}
 
 
 def by_name(doctype):
