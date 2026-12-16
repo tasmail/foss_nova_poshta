@@ -1,0 +1,22 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Ref": "00000000-0000-4000-8000-000000000301",
+   "Description": "ФОП Вигаданий Іван"
+  },
+  {
+   "Ref": "00000000-0000-4000-8000-000000000302",
+   "Description": "ТОВ Казка"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 2
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

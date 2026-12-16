@@ -1,0 +1,15 @@
+{
+ "success": false,
+ "data": [],
+ "errors": [
+  "User is undefined"
+ ],
+ "warnings": [],
+ "info": [],
+ "messageCodes": [],
+ "errorCodes": [
+  "20000101582"
+ ],
+ "warningCodes": [],
+ "infoCodes": []
+}

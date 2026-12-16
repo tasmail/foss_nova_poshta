@@ -1,0 +1,91 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Hosted runners on purpose: the repository is public, so a pull request from a fork must never run on our own runner.
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install ruff==0.17.3 pytest==9.2.0 pytest-cov==7.1.0 tomli requests
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest --cov --cov-report=term-missing
+
+  # The files that import Frappe (the DocTypes, the jobs, the Desk methods) run here on a real bench with ERPNext, MariaDB
+  # and Redis, against a fake Nova Poshta transport: no request leaves the runner and no key is used. The passwords below
+  # belong to throwaway service containers of this job and protect nothing.
+  integration:
+    runs-on: ubuntu-24.04  # pinned: the bench needs a stable system, not whatever `latest` is this month
+    timeout-minutes: 60
+    services:
+      mariadb:
+        image: mariadb:10.6
+        env:
+          MARIADB_ROOT_PASSWORD: ci-throwaway
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: System packages
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcups2-dev
+      - name: MariaDB settings Frappe needs
+        run: |
+          mysql --ssl-mode=DISABLED --host 127.0.0.1 -uroot -pci-throwaway -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci';"
+      - name: Bench, ERPNext, site and app
+        run: |
+          pip install frappe-bench
+          cd ~
+          bench init frappe-bench --skip-assets --skip-redis-config-generation --python "$(which python)" --frappe-branch version-15
+          cd frappe-bench
+          bench set-config -g db_host 127.0.0.1
+          bench set-config -g redis_cache redis://127.0.0.1:6379
+          bench set-config -g redis_queue redis://127.0.0.1:6379
+          bench set-config -g redis_socketio redis://127.0.0.1:6379
+          bench get-app --skip-assets erpnext --branch version-15
+          bench new-site test_site --db-root-username root --db-root-password ci-throwaway --admin-password admin --no-mariadb-socket --mariadb-user-host-login-scope='%'
+          bench --site test_site install-app erpnext
+          bench --site test_site execute erpnext.setup.utils.before_tests
+          bench get-app --skip-assets foss_nova_poshta "$GITHUB_WORKSPACE"
+          bench --site test_site install-app foss_nova_poshta
+          ./env/bin/pip install pytest==9.2.0
+      - name: Integration tests
+        # Frappe finds its log folder from the working directory: run from the bench's `sites` folder.
+        working-directory: /home/runner/frappe-bench/sites
+        env:
+          NP_SITE: test_site
+          NP_SITES_PATH: /home/runner/frappe-bench/sites
+        run: ../env/bin/python -m pytest ../apps/foss_nova_poshta/tests/integration -v

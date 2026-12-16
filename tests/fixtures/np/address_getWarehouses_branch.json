@@ -1,0 +1,48 @@
+{
+ "success": true,
+ "data": [
+  {
+   "SiteKey": "1",
+   "Description": "Відділення №1: вул. Вигадана, 1",
+   "ShortAddress": "вул. Вигадана, 1",
+   "Phone": "380000000009",
+   "TypeOfWarehouse": "841339c7-591a-42e2-8233-7a0a00f0ed6f",
+   "Ref": "00000000-0000-4000-8000-000000000201",
+   "Number": "1",
+   "CityRef": "00000000-0000-4000-8000-000000000101",
+   "CityDescription": "Вигадане",
+   "SettlementRef": "00000000-0000-4000-8000-000000000903",
+   "SettlementAreaDescription": "Вигадана",
+   "TotalMaxWeightAllowed": "30",
+   "PlaceMaxWeightAllowed": "0",
+   "WarehouseStatus": "Working",
+   "CategoryOfWarehouse": "Branch"
+  },
+  {
+   "SiteKey": "2",
+   "Description": "Відділення №2: вул. Вигадана, 2",
+   "ShortAddress": "вул. Вигадана, 1",
+   "Phone": "380000000009",
+   "TypeOfWarehouse": "841339c7-591a-42e2-8233-7a0a00f0ed6f",
+   "Ref": "00000000-0000-4000-8000-000000000202",
+   "Number": "2",
+   "CityRef": "00000000-0000-4000-8000-000000000102",
+   "CityDescription": "Вигадане",
+   "SettlementRef": "00000000-0000-4000-8000-000000000903",
+   "SettlementAreaDescription": "Вигадана",
+   "TotalMaxWeightAllowed": "30",
+   "PlaceMaxWeightAllowed": "0",
+   "WarehouseStatus": "Working",
+   "CategoryOfWarehouse": "Branch"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 2
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}
