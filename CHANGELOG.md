@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The TTN print format's `modified` is bumped, so `bench migrate` loads its new template (Letter Head, one-line
+  addresses) on sites that already have it.
 - Fixes from QA: the cart block's texts come translated from the server (a website page has no app translations), its
   fields have visible labels, and a carrier error no longer starts with an untranslated "Nova Poshta: ". The TTN
   prints the site's Letter Head, header and footer (hidden by "No Letterhead"), and its addresses without empty parts.
