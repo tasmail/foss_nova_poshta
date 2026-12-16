@@ -1,15 +1,16 @@
-// The Nova Poshta block of the shop cart: city, branch or parcel locker (or the address), recipient; shown only while
-// the chosen delivery is a Nova Poshta one. The server checks everything again and refuses an incomplete order.
+// The Nova Poshta block of the shop cart: city, branch or parcel locker (or the address), recipient. The Shop Delivery
+// app loads this script, tells which carrier the chosen rule needs (`shop_delivery:rule`) and holds the order until the
+// block reports it is complete (`shop_delivery:complete`); the server checks everything again.
 $(() => {
-	if (!document.querySelector(".cart-container")) return;
 	const M = "foss_nova_poshta.cart.";
+	const CARRIER = "Nova Poshta";
 	const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
 	const t = (s) => (window.__ ? __(s) : s);
 	let state = {};
 	let timer = null;
 
 	const $block = $(`
-		<div class="mb-3 frappe-card p-5 np-cart" style="display: none">
+		<div class="np-cart" style="display: none">
 			<h6 class="mb-3">${t("Nova Poshta delivery")}</h6>
 			<div class="form-group">
 				<select class="form-control np-service">
@@ -50,9 +51,8 @@ $(() => {
 		$block.find(".np-door-group").toggle(door());
 	}
 
-	function gate() {
-		const blocked = !!(state.np_rule && !state.complete);
-		$(".btn-place-order, .btn-request-for-quotation").prop("disabled", blocked);
+	function report() {
+		$(document).trigger("shop_delivery:complete", [!!state.complete]);
 	}
 
 	function load_branches(selected) {
@@ -74,12 +74,9 @@ $(() => {
 	}
 
 	function render() {
-		const $host = $(".cart-payment-addresses");
-		if (!$host.length) return;
-		if (!$.contains(document, $block[0])) $host.prepend($block);
 		$block.toggle(!!state.np_rule);
-		gate();
 		if (!state.np_rule) return;
+		report();
 		$block.find(".np-service").val(state.np_service_type || "To branch");
 		$block.find(".np-city").val(state.city_label).data("ref", state.np_city);
 		$block.find(".np-street").val(state.np_street);
@@ -120,7 +117,7 @@ $(() => {
 	// Anything typed after the last save must be saved before the order can be placed.
 	$block.on("input change", "input, select", () => {
 		state.complete = false;
-		gate();
+		report();
 	});
 	$block.on("change", ".np-service", () => {
 		toggle_groups();
@@ -168,14 +165,9 @@ $(() => {
 		});
 	});
 
-	// Stock Webshop 15 picks the shipping rule itself; a shop whose cart lets the buyer choose a rule calls
-	// apply_shipping_rule, and the block follows the new rule.
-	const cart = window.webshop && webshop.webshop && webshop.webshop.shopping_cart;
-	if (cart && cart.apply_shipping_rule) {
-		const apply = cart.apply_shipping_rule;
-		cart.apply_shipping_rule = function () {
-			return apply.apply(this, arguments).then(load);
-		};
-	}
-	load();
+	$(document).on("shop_delivery:rule", (e, delivery) => {
+		if (delivery.carrier !== CARRIER) return $block.hide();
+		if (!$.contains(document, $block[0])) delivery.$slot.append($block);
+		load();
+	});
 });

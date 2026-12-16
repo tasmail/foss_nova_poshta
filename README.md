@@ -46,11 +46,16 @@ standard ERPNext documents.
   followed. A delivered parcel the customer sends back: "Create return waybill" asks the carrier to bring it back to the
   sender's address; the return is then followed the same way. The stock and the money side stay standard (a sales return
   and, if needed, a credit note made by the staff).
-- **Shop checkout** (with Webshop installed; the app works without it). When the buyer picks a delivery rule ticked "Nova
-  Poshta delivery" in the cart, a block asks for the delivery (branch, parcel locker or the door), the city (search), the
-  branch of that city or the address, the recipient and the phone, and shows the carrier's own cost as information (the
-  price the buyer pays is the rule's). The block saves only the delivery fields of the buyer's own cart; the order cannot
-  be placed while they are missing (a check on the server). The cart script loads on the cart page only.
+- **Shop checkout** (with Webshop and the Shop Delivery app `foss_shop_delivery` installed; this app works without
+  them). Shop Delivery lets the buyer choose the delivery rule in the cart. When the buyer picks a rule ticked "Nova
+  Poshta delivery", the Nova Poshta block asks for:
+  - the delivery (branch, parcel locker or the door);
+  - the city (search), then the branch of that city or the address;
+  - the recipient and the phone.
+
+  The block shows the carrier's own cost as information; the price the buyer pays is the rule's. It saves only the
+  delivery fields of the buyer's own cart. Shop Delivery holds the order while the block is incomplete, in the cart and
+  on the server. This app plugs in with Shop Delivery's `shop_delivery_carriers` hook.
 
 How to check it on a test site: `docs/qa-test.md`.
 

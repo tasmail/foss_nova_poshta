@@ -1,5 +1,7 @@
-"""The Nova Poshta block of the Webshop cart. Every method is for signed-in users only (no `allow_guest`): Frappe
-answers a guest with 403. The one write takes no document name: it acts on the session user's own cart."""
+"""The Nova Poshta block of the Webshop cart, plugged into the Shop Delivery app (`foss_shop_delivery`) with its
+`shop_delivery_carriers` hook: that app loads the script, opens the block and holds the order while it is incomplete.
+Every method is for signed-in users only (no `allow_guest`): Frappe answers a guest with 403. The one write takes no
+document name: it acts on the session user's own cart, only on its Nova Poshta fields."""
 
 import frappe
 from frappe import _
@@ -12,18 +14,19 @@ from foss_nova_poshta.np_api.client import NovaPoshtaError
 from foss_nova_poshta.np_api.directories import PARCEL_LOCKER
 from foss_nova_poshta.shipment import is_np_rule
 
-SCRIPT = "/assets/foss_nova_poshta/js/np_cart.js"
-
 
 def shop_installed():
 	return "webshop" in frappe.get_installed_apps()
 
 
-def update_website_context(context):
-	"""Load the cart script on the cart page only, while the shop is installed and Nova Poshta is switched on."""
-	if getattr(frappe.local, "path", None) != "cart" or not shop_installed() or not frappe_glue.enabled():
-		return None
-	return {"web_include_js": [*(context.get("web_include_js") or []), SCRIPT]}
+def applies(rule):
+	"""The Shop Delivery hook: a rule ticked "Nova Poshta delivery" opens the block while Nova Poshta is switched on."""
+	return frappe_glue.enabled() and is_np_rule(rule)
+
+
+def is_complete(quotation):
+	"""The Shop Delivery hook: the cart's block allows the order (a city and a branch, or the door address)."""
+	return cart.is_complete({field: quotation.get(field) for field in cart.WRITABLE})
 
 
 def _cart():
@@ -188,14 +191,3 @@ def estimate():
 		return None
 	frappe.cache.set_value(key, result, expires_in_sec=600)
 	return result
-
-
-def before_quotation_submit(doc, method=None):
-	"""The server-side gate: a shop cart with a Nova Poshta rule is placed only with a city and a branch or address."""
-	if doc.order_type != "Shopping Cart" or not frappe_glue.enabled() or not is_np_rule(doc.shipping_rule):
-		return
-	values = {field: doc.get(field) for field in cart.WRITABLE}
-	if not cart.is_complete(values):
-		frappe.throw(
-			_("Choose the Nova Poshta city and branch (or the delivery address) before placing the order.")
-		)
