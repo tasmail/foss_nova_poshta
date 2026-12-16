@@ -36,6 +36,8 @@ omit = [
 	"foss_nova_poshta/hooks.py",
 	"foss_nova_poshta/jobs.py",
 	"foss_nova_poshta/frappe_glue.py",
+	"foss_nova_poshta/shipment.py",
+	"foss_nova_poshta/setup/install.py",
 	"foss_nova_poshta/nova_poshta/doctype/*/*.py",
 ]
 

@@ -15,6 +15,19 @@ standard ERPNext documents.
 - **Directories.** `Nova Poshta City` and `Nova Poshta Branch` (branches, cargo branches and parcel lockers) are read-only
   copies of the carrier's directories, updated by a daily job and by the button "Update directories now". A branch that is
   gone from the carrier's answer is disabled, never deleted. The update uses the key of an enabled account.
+- **Order fields.** A Shipping Rule ticked "Nova Poshta delivery" makes the Sales Order and the Quotation show the delivery
+  block: to a branch, a parcel locker or the door, city, branch, address, recipient name and phone, cash on delivery or
+  payment control. The standard mappers copy the block from the Quotation to the Sales Order and on to the Shipment; the
+  result fields (waybill number, status) are never copied.
+- **Waybill on the standard Shipment.** "Create > Shipment" from a Delivery Note of such an order fills the block, the pickup
+  date and window and the amount to collect (the delivery notes minus the advance paid on their sales orders, each advance
+  once). On the submitted Shipment, "Create waybill" asks Nova Poshta for the waybill (one seat per parcel; a parcel without
+  its size takes the default box of the account), writes its number, cost, tracking address and status "Booked", shows the
+  number on the Delivery Note and the Sales Order, and attaches the carrier's waybill PDF as a private file. "Print
+  waybill" and "Print sticker" fetch the carrier's PDFs on the server and attach them. "Delete waybill" works while the
+  parcel is not handed over. The delivery fields can be corrected on the submitted Shipment until a waybill exists; a
+  Shipment with a waybill cannot be cancelled. The recipient's name must be in Ukrainian letters, at least two words.
+  Making waybills follows the standard permissions of Shipment (Stock Manager, System Manager).
 
 How to check it on a test site: `docs/qa-test.md`.
 
@@ -22,7 +35,8 @@ How to check it on a test site: `docs/qa-test.md`.
 
 - The key is a Password field, read with `get_password` on the server only; it is never sent to the browser, logged, or put
   in an error text. Requests and answers of the carrier are not logged.
-- No public route writes anything.
+- No public route writes anything. Every Desk method checks the permission on the document it acts on.
+- The carrier's PDF addresses hold the key: they are fetched on the server only; the browser opens the attached file.
 
 ## Development
 

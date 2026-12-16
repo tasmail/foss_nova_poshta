@@ -46,3 +46,15 @@ def load_sender(account, counterparty_ref=None):
 	doc.update({field: result[field] for field in SENDER_FIELDS})
 	doc.save()
 	return {"loaded": 1}
+
+
+@frappe.whitelist()
+def order_defaults(doctype, company):
+	"""The account's defaults for a new Sales Order or Quotation, for users who may not read the account itself."""
+	if doctype not in ("Sales Order", "Quotation"):
+		frappe.throw(_("Not allowed."), frappe.PermissionError)
+	frappe.has_permission(doctype, "create", throw=True)
+	values = frappe.db.get_value(
+		"Nova Poshta Account", {"company": company, "enabled": 1}, ["payment_control"]
+	)
+	return {"payment_control": values or 0}
