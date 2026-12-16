@@ -24,6 +24,11 @@
 			frm.add_custom_button(__("Create waybill"), () => call(frm, "create_waybill"), group);
 			return;
 		}
+		frm.add_custom_button(
+			__("Update status"),
+			() => frappe.call({ method: "foss_nova_poshta.tracking.update_status", args: { shipment: frm.doc.name }, freeze: true }).then(() => frm.reload_doc()),
+			group
+		);
 		frm.add_custom_button(__("Print waybill"), () => open_pdf(frm, "waybill"), group);
 		frm.add_custom_button(__("Print sticker"), () => open_pdf(frm, "sticker"), group);
 		if ((frm.doc.np_status_code || "1") === "1") {

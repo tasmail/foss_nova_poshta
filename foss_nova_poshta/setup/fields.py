@@ -181,3 +181,46 @@ def custom_fields():
 			_result("np_status", "Nova Poshta status", insert_after="np_waybill_number"),
 		],
 	}
+
+
+NOTIFICATION = "Nova Poshta tracking number"
+EMAIL_TEMPLATES = {
+	"Nova Poshta tracking number (uk)": {
+		"subject": "Ваше замовлення відправлено Новою Поштою",
+		"response": (
+			"<p>Добрий день!</p>"
+			"<p>Ваше замовлення відправлено Новою Поштою. Номер накладної: <b>{{ doc.awb_number }}</b>.</p>"
+			'<p>Відстежити посилку: <a href="{{ doc.tracking_url }}">{{ doc.tracking_url }}</a></p>'
+			"<p>Дякуємо за замовлення!</p>"
+		),
+	},
+	"Nova Poshta tracking number (en)": {
+		"subject": "Your order has been sent with Nova Poshta",
+		"response": (
+			"<p>Hello,</p>"
+			"<p>Your order has been sent with Nova Poshta. Tracking number: <b>{{ doc.awb_number }}</b>.</p>"
+			'<p>Track the parcel: <a href="{{ doc.tracking_url }}">{{ doc.tracking_url }}</a></p>'
+			"<p>Thank you for your order!</p>"
+		),
+	},
+}
+
+
+def notification():
+	"""The tracking mail to the customer: off until the site owner switches it on in Notification."""
+	template = EMAIL_TEMPLATES["Nova Poshta tracking number (uk)"]
+	return {
+		"doctype": "Notification",
+		"name": NOTIFICATION,
+		"subject": template["subject"],
+		"document_type": "Shipment",
+		"event": "Value Change",
+		"value_changed": "awb_number",
+		"condition": 'doc.service_provider == "Nova Poshta" and doc.awb_number',
+		"channel": "Email",
+		"enabled": 0,
+		"is_standard": 0,
+		"recipients": [{"receiver_by_document_field": "delivery_contact_email"}],
+		"message_type": "HTML",
+		"message": template["response"],
+	}

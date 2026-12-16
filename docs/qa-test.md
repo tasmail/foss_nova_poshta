@@ -30,3 +30,11 @@ himself; it is never written into a chat, a file or a command line. Every waybil
 5. **key**: "Delete waybill": the fields are cleared, the PDFs removed; the same day, check in the Nova Poshta cabinet that
    it is gone. Repeat with "To the door", with "To parcel locker", with two parcels, with payment control.
 6. As a Stock User: the waybill buttons are refused.
+
+## 3. Tracking and the mail
+
+1. **key**: on a Shipment with a waybill press "Update status": the carrier's status text and code appear on the
+   Shipment, the Delivery Note and the Sales Order.
+2. In **Notification** "Nova Poshta tracking number" is off. Switch it on, give the Delivery Note's contact a test mailbox
+   you own, make a new waybill: the mail with the number is queued (Email Queue) in the standard mail wrapper.
+3. In **Scheduled Job Type** the hourly `track_shipments` and the daily `sync_directories` are listed.

@@ -41,3 +41,14 @@ def test_shipment_inputs_can_be_fixed_after_submit():
 
 def test_the_rule_flag_is_the_only_shipping_rule_field():
 	assert list(by_name("Shipping Rule")) == ["np_delivery"]
+
+
+def test_the_tracking_mail_is_off_and_fires_on_the_waybill_number():
+	from foss_nova_poshta.setup.fields import EMAIL_TEMPLATES, notification
+
+	n = notification()
+	assert n["enabled"] == 0 and n["event"] == "Value Change" and n["value_changed"] == "awb_number"
+	assert n["document_type"] == "Shipment" and n["channel"] == "Email"
+	assert set(EMAIL_TEMPLATES) == {"Nova Poshta tracking number (uk)", "Nova Poshta tracking number (en)"}
+	for template in EMAIL_TEMPLATES.values():
+		assert "{{ doc.awb_number }}" in template["response"] and "apiKey" not in template["response"]

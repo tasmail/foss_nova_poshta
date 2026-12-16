@@ -3,11 +3,23 @@
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-from foss_nova_poshta.setup.fields import custom_fields
+from foss_nova_poshta.setup.fields import EMAIL_TEMPLATES, NOTIFICATION, custom_fields, notification
 
 
 def after_install():
 	sync_fields()
+	create_mail()
+
+
+def create_mail():
+	"""Created once if missing and never touched again: the site owner's switch and texts are theirs (not fixtures)."""
+	for name, template in EMAIL_TEMPLATES.items():
+		if not frappe.db.exists("Email Template", name):
+			frappe.get_doc({"doctype": "Email Template", "name": name, **template}).insert(
+				ignore_permissions=True
+			)
+	if not frappe.db.exists("Notification", NOTIFICATION):
+		frappe.get_doc(notification()).insert(ignore_permissions=True)
 
 
 def after_migrate():

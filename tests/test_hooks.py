@@ -5,8 +5,11 @@ def test_the_app_needs_erpnext_and_not_the_shop():
 	assert hooks.required_apps == ["erpnext"]
 
 
-def test_the_directory_job_is_daily_long():
-	assert hooks.scheduler_events["daily_long"] == ["foss_nova_poshta.jobs.sync_directories"]
+def test_the_jobs():
+	assert hooks.scheduler_events == {
+		"daily_long": ["foss_nova_poshta.jobs.sync_directories"],
+		"hourly": ["foss_nova_poshta.tracking.track_shipments"],
+	}
 
 
 def test_the_translations_have_two_columns():

@@ -10,6 +10,7 @@ required_apps = ["erpnext"]
 # Every job returns at once while Nova Poshta Settings is switched off.
 scheduler_events = {
 	"daily_long": ["foss_nova_poshta.jobs.sync_directories"],
+	"hourly": ["foss_nova_poshta.tracking.track_shipments"],
 }
 
 after_install = "foss_nova_poshta.setup.install.after_install"

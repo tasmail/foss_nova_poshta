@@ -70,6 +70,7 @@ def build():
 				"last_name": "Вигаданенко",
 				"links": [{"link_doctype": "Customer", "link_name": CUSTOMER}],
 				"phone_nos": [{"phone": "380000000002", "is_primary_mobile_no": 1}],
+				"email_ids": [{"email_id": "np-recipient@example.com", "is_primary": 1}],
 			}
 		).insert(ignore_permissions=True)
 	if not frappe.db.exists("Item", ITEM):
