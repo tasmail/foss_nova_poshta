@@ -6,7 +6,7 @@ document name: it acts on the session user's own cart, only on its Nova Poshta f
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
-from frappe.utils import flt
+from frappe.utils import flt, fmt_money
 
 from foss_nova_poshta import frappe_glue
 from foss_nova_poshta.np_api import cart, services, waybill
@@ -174,7 +174,7 @@ def estimate():
 	key = cart.estimate_cache_key(account.sender_city, quotation.np_city, weight, service_type, amount)
 	cached = frappe.cache.get_value(key)
 	if cached:
-		return cached
+		return with_cost_text(cached)
 	try:
 		result = services.estimate(
 			frappe_glue.client_for(account),
@@ -190,4 +190,10 @@ def estimate():
 	except NovaPoshtaError:
 		return None
 	frappe.cache.set_value(key, result, expires_in_sec=600)
-	return result
+	return with_cost_text(result)
+
+
+def with_cost_text(result):
+	"""The estimate with its cost formatted by the site's number format: a website page has no Desk helpers
+	(`format_number` needs the Desk boot data), so the cart shows this text as it is."""
+	return {**result, "cost_text": fmt_money(result["cost"], precision=2)}
