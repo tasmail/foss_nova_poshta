@@ -31,9 +31,16 @@ jobs:
   # The files that import Frappe (the DocTypes, the jobs, the Desk methods) run here on a real bench with ERPNext, MariaDB
   # and Redis, against a fake Nova Poshta transport: no request leaves the runner and no key is used. The passwords below
   # belong to throwaway service containers of this job and protect nothing.
+  # Twice: on a site with ERPNext only (the app must work without the shop) and with the shop (Webshop version-15 and the
+  # Shop Delivery app, which hosts the cart block).
   integration:
+    name: integration (${{ matrix.site }})
     runs-on: ubuntu-24.04  # pinned: the bench needs a stable system, not whatever `latest` is this month
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [erpnext, webshop]
     services:
       mariadb:
         image: mariadb:10.6
@@ -79,6 +86,20 @@ jobs:
           bench new-site test_site --db-root-username root --db-root-password ci-throwaway --admin-password admin --no-mariadb-socket --mariadb-user-host-login-scope='%'
           bench --site test_site install-app erpnext
           bench --site test_site execute erpnext.setup.utils.before_tests
+          if [ "${{ matrix.site }}" = webshop ]; then
+            bench get-app --skip-assets payments --branch version-15
+            bench get-app --skip-assets webshop --branch version-15
+            bench --site test_site install-app payments
+            bench --site test_site install-app webshop
+            # The cart block plugs into the Shop Delivery app. Until tasmail/foss_shop_delivery#2 is merged its code is on
+            # that pull request's branch; then on main.
+            SD_BRANCH=main
+            if git ls-remote --exit-code --heads https://github.com/tasmail/foss_shop_delivery s2-carrier-hook >/dev/null; then
+              SD_BRANCH=s2-carrier-hook
+            fi
+            bench get-app --skip-assets --branch "$SD_BRANCH" https://github.com/tasmail/foss_shop_delivery
+            bench --site test_site install-app foss_shop_delivery
+          fi
           bench get-app --skip-assets foss_nova_poshta "$GITHUB_WORKSPACE"
           bench --site test_site install-app foss_nova_poshta
           ./env/bin/pip install pytest==9.2.0

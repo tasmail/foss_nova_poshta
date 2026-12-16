@@ -39,6 +39,7 @@ omit = [
 	"foss_nova_poshta/shipment.py",
 	"foss_nova_poshta/tracking.py",
 	"foss_nova_poshta/actions.py",
+	"foss_nova_poshta/cart.py",
 	"foss_nova_poshta/setup/install.py",
 	"foss_nova_poshta/nova_poshta/doctype/*/*.py",
 ]

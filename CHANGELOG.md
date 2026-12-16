@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- M5: the Nova Poshta block of the Webshop cart: city and branch search, the one write on the buyer's own cart, and the
+  carrier's estimate as information. It plugs into the Shop Delivery app (rule choice and order gate) with its
+  `shop_delivery_carriers` hook. CI runs with and without the shop.
+
 - M4: the registry (list action, registry PDF), the price estimate in the Desk, returns (the number of the carrier's
   return of a refused parcel, a return order for a delivered one, both tracked).
 

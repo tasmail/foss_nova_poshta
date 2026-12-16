@@ -19,3 +19,15 @@ def test_the_translations_have_two_columns():
 	path = Path(hooks.__file__).parent / "translations" / "uk.csv"
 	rows = list(csv.reader(path.open(encoding="utf-8")))
 	assert rows and all(len(row) == 2 and row[0] and row[1] for row in rows)
+
+
+def test_the_cart_block_plugs_into_shop_delivery():
+	assert hooks.shop_delivery_carriers == [
+		{
+			"carrier": "Nova Poshta",
+			"applies": "foss_nova_poshta.cart.applies",
+			"is_complete": "foss_nova_poshta.cart.is_complete",
+			"script": "/assets/foss_nova_poshta/js/np_cart.js",
+		}
+	]
+	assert not hasattr(hooks, "update_website_context") and "Quotation" not in hooks.doc_events
