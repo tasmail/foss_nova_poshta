@@ -36,6 +36,19 @@ def _cart():
 
 def _state(quotation):
 	values = {field: quotation.get(field) or "" for field in cart.WRITABLE}
+	# A new block starts with the recipient of the cart's contact; it is saved with the block.
+	if not values["np_recipient_name"] and quotation.contact_person:
+		contact = frappe.db.get_value(
+			"Contact",
+			quotation.contact_person,
+			["first_name", "last_name", "mobile_no", "phone"],
+			as_dict=True,
+		)
+		if contact:
+			values["np_recipient_name"] = " ".join(filter(None, [contact.last_name, contact.first_name]))
+			values["np_recipient_phone"] = (
+				values["np_recipient_phone"] or contact.mobile_no or contact.phone or ""
+			)
 	values["np_rule"] = is_np_rule(quotation.shipping_rule)
 	values["city_label"] = frappe.db.get_value("Nova Poshta City", values["np_city"], "city_name") or ""
 	values["branch_label"] = (
@@ -123,12 +136,25 @@ def save_delivery(values):
 	return _state(quotation)
 
 
+ESTIMATES_PER_MINUTE = 20
+
+
+def _limit_estimates():
+	"""At most `ESTIMATES_PER_MINUTE` carrier estimates a minute per signed-in user."""
+	key = frappe.cache.make_key(f"foss_nova_poshta:estimates:{frappe.session.user}")
+	count = frappe.cache.incr(key)
+	if count == 1:
+		frappe.cache.expire(key, 60)
+	if count > ESTIMATES_PER_MINUTE:
+		frappe.throw(_("Too many requests. Try again in a minute."), frappe.TooManyRequestsError)
+
+
 @frappe.whitelist(methods=["GET"])
-@rate_limit(limit=20, seconds=60)
 def estimate():
 	"""The carrier's cost for the cart, as information (the price the buyer pays is the Shipping Rule's)."""
 	if not frappe_glue.enabled():
 		return None
+	_limit_estimates()
 	quotation = _cart()
 	if not (is_np_rule(quotation.shipping_rule) and quotation.np_city and quotation.np_service_type):
 		return None

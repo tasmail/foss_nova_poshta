@@ -30,6 +30,24 @@ def test_a_complete_branch_and_door_block():
 		({"np_service_type": "To the door", "np_city": "c", "np_street": "s"}, None),
 		({"np_service_type": "To branch", "np_city": "other"}, BRANCH),
 		({"np_service_type": "To parcel locker", "np_city": "c"}, BRANCH),
+		(
+			{
+				"np_service_type": "To branch",
+				"np_city": "c",
+				"np_branch": "b",
+				"np_recipient_name": "Petro Vygadanenko",
+			},
+			BRANCH,
+		),
+		(
+			{
+				"np_service_type": "To branch",
+				"np_city": "c",
+				"np_branch": "b",
+				"np_recipient_phone": "+49 30 1234567",
+			},
+			BRANCH,
+		),
 	],
 )
 def test_an_incomplete_or_inconsistent_block_is_refused(values, branch):
@@ -50,4 +68,19 @@ def test_a_query_needs_two_characters():
 def test_the_estimate_cache_key():
 	assert cart.estimate_cache_key("a", "b", 1.04, "WarehouseWarehouse", 999.6).endswith(
 		":a:b:1.0:WarehouseWarehouse:1000"
+	)
+
+
+def test_the_recipient_is_stored_as_a_waybill_takes_it():
+	values = {
+		"np_service_type": "To branch",
+		"np_city": "c",
+		"np_branch": "b",
+		"np_recipient_name": " Вигаданенко   Петро ",
+		"np_recipient_phone": "050 000 00 02",
+	}
+	cart.check_values(values, BRANCH)
+	assert (values["np_recipient_name"], values["np_recipient_phone"]) == (
+		"Вигаданенко Петро",
+		"380500000002",
 	)
