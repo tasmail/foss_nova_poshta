@@ -61,3 +61,10 @@ himself; it is never written into a chat, a file or a command line. Every waybil
    placed and the Sales Order carries the delivery fields.
 4. `curl -s -o /dev/null -w '%{http_code}' -X POST <site>/api/method/foss_nova_poshta.cart.save_delivery` without a
    session answers 403; `<site>/assets/foss_nova_poshta/js/np_cart.js` answers 200.
+
+## 6. Consignment note print
+
+1. On a submitted Delivery Note: Print, choose "Товарно-транспортна накладна": supplier, consignee, payer, date, number,
+   items and total, the signature lines, with the site's Letter Head.
+2. Fill the transporter, the vehicle number and the transport document number and date on the Delivery Note: they appear
+   in the print. PDF download works.

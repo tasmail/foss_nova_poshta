@@ -56,6 +56,11 @@ standard ERPNext documents.
   The block shows the carrier's own cost as information; the price the buyer pays is the rule's. It saves only the
   delivery fields of the buyer's own cart. Shop Delivery holds the order while the block is incomplete, in the cart and
   on the server. This app plugs in with Shop Delivery's `shop_delivery_carriers` hook.
+- **Consignment note print.** A Print Format "Товарно-транспортна накладна" of the Delivery Note (Jinja, the standard
+  Letter Head and Print Style): supplier, consignee, payer, the date, the number, the item table with batches or serial
+  numbers when present, the total, the transport fields of the Delivery Note when filled (transporter, driver, vehicle,
+  transport document number and date) and the signature lines. It is a simplified layout; it does not claim to be an
+  officially approved form.
 
 How to check it on a test site: `docs/qa-test.md`.
 
