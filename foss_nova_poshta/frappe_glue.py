@@ -5,8 +5,9 @@ from frappe import _
 
 from foss_nova_poshta.np_api.client import Client, NovaPoshtaError, http_transport
 
-# Tests put a fake transport here (`frappe.flags.np_transport`); production uses the HTTP transport.
+# Tests put fake transports here (`frappe.flags.np_transport`, `frappe.flags.np_pdf_transport`); production uses HTTP.
 TRANSPORT_FLAG = "np_transport"
+PDF_TRANSPORT_FLAG = "np_pdf_transport"
 
 
 def enabled():
@@ -29,7 +30,7 @@ def client_for(account):
 	key = account.get_password("api_key", raise_exception=False)
 	if not key:
 		frappe.throw(_("Enter the API key in Nova Poshta Account {0}.").format(account.name))
-	return Client(key, transport=transport())
+	return Client(key, transport=transport(), pdf_transport=frappe.flags.get(PDF_TRANSPORT_FLAG))
 
 
 def account_for_company(company):

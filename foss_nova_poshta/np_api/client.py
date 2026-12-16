@@ -43,6 +43,20 @@ def http_transport(url, body, timeout):
 		raise NovaPoshtaError(RETRY_MESSAGE, retry=True) from None
 
 
+def http_pdf(url, timeout):
+	"""GET the carrier's PDF; the URL holds the key, so no error text of the network library is passed on."""
+	import requests
+
+	try:
+		response = requests.get(url, timeout=timeout)
+	except (requests.Timeout, requests.ConnectionError):
+		raise NovaPoshtaError(RETRY_MESSAGE, retry=True) from None
+	return response.content if response.status_code == 200 else b""
+
+
+PDF_MESSAGE = "Nova Poshta did not return the PDF. Try again in a few minutes."
+
+
 def error_from_answer(answer):
 	"""The error of a failed answer in plain words: one of the branch texts, or the carrier's own messages."""
 	codes = answer.get("errorCodes") or []
@@ -60,9 +74,10 @@ def error_from_answer(answer):
 
 
 class Client:
-	def __init__(self, api_key, transport=None, url=API_URL, timeout=TIMEOUT):
+	def __init__(self, api_key, transport=None, url=API_URL, timeout=TIMEOUT, pdf_transport=None):
 		self._api_key = api_key or ""
 		self._transport = transport or http_transport
+		self._pdf_transport = pdf_transport or http_pdf
 		self._url = url
 		self._timeout = timeout
 
@@ -86,6 +101,13 @@ class Client:
 			raise error_from_answer(answer)
 		data = answer.get("data")
 		return data if isinstance(data, list) else []
+
+	def pdf(self, url_template):
+		"""A carrier PDF by an address template with `{key}`; raises unless the answer is a PDF."""
+		content = self._pdf_transport(url_template.format(key=self._api_key), self._timeout * 3)
+		if not content or not content.startswith(b"%PDF"):
+			raise NovaPoshtaError(PDF_MESSAGE, retry=True)
+		return content
 
 	def pages(self, model, method, properties=None, limit=500):
 		"""Every row of a paged directory call: pages 1, 2, ... until a page is shorter than `limit`."""

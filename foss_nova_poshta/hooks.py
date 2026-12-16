@@ -11,3 +11,22 @@ required_apps = ["erpnext"]
 scheduler_events = {
 	"daily_long": ["foss_nova_poshta.jobs.sync_directories"],
 }
+
+after_install = "foss_nova_poshta.setup.install.after_install"
+after_migrate = "foss_nova_poshta.setup.install.after_migrate"
+before_uninstall = "foss_nova_poshta.setup.install.before_uninstall"
+
+# The Nova Poshta block of the order forms and the waybill buttons of the Shipment.
+doctype_js = {
+	"Sales Order": "public/js/np_order.js",
+	"Quotation": "public/js/np_order.js",
+	"Shipment": "public/js/np_shipment.js",
+}
+
+doc_events = {
+	"Shipment": {
+		"before_validate": "foss_nova_poshta.shipment.before_validate",
+		"before_update_after_submit": "foss_nova_poshta.shipment.before_update_after_submit",
+		"before_cancel": "foss_nova_poshta.shipment.before_cancel",
+	},
+}

@@ -62,3 +62,57 @@ The chosen sender does not belong to this key.,Обраний відправни
 "The sender's Nova Poshta branch was not found. Check that the branch is open and choose another one if it is not.","Відділення відправника Нової Пошти не знайдено. Перевірте, чи працює відділення, і за потреби оберіть інше."
 "The recipient's Nova Poshta branch was not found. Check that the branch is open and choose another one if it is not.","Відділення одержувача Нової Пошти не знайдено. Перевірте, чи працює відділення, і за потреби оберіть інше."
 "Nova Poshta does not answer now. Nothing was changed; try again in a few minutes.","Нова Пошта зараз не відповідає. Нічого не змінено; спробуйте ще раз за кілька хвилин."
+Delivery,Доставка
+To branch,До відділення
+To parcel locker,До поштомата
+To the door,Кур'єром за адресою
+Branch or parcel locker,Відділення або поштомат
+Street,Вулиця
+House,Будинок
+Flat,Квартира
+Recipient phone,Телефон одержувача
+Cash on delivery,Накладений платіж
+Payment control,Контроль оплати
+Waybill number,Номер накладної
+Delivery status,Статус доставки
+"Amount to collect, UAH","Сума до сплати одержувачем, грн"
+The delivery notes minus the advance paid on their sales orders.,Сума видаткових накладних мінус аванс за їхніми замовленнями.
+Nova Poshta status code,Код статусу Нової Пошти
+Status checked at,Статус перевірено
+Nova Poshta delivery,Доставка Новою Поштою
+Orders with this rule are sent with Nova Poshta and ask for a city and a branch.,"Замовлення з цим правилом відправляються Новою Поштою, для них потрібні місто і відділення."
+Nova Poshta waybill,Накладна Нової Пошти
+Nova Poshta status,Статус Нової Пошти
+Goods,Товари
+"The delivery notes of this shipment go to different Nova Poshta recipients: make one shipment per recipient.","Видаткові накладні цього відправлення адресовані різним одержувачам: створіть окреме відправлення для кожного одержувача."
+"Choose either cash on delivery or payment control, not both.","Оберіть накладений платіж або контроль оплати, не обидва."
+"This shipment has a Nova Poshta waybill: delete the waybill first to change the delivery.","Для цього відправлення вже є накладна Нової Пошти: щоб змінити доставку, спершу видаліть накладну."
+Delete the Nova Poshta waybill before you cancel the shipment.,Видаліть накладну Нової Пошти перед скасуванням відправлення.
+This is not a submitted Nova Poshta shipment.,Це не проведене відправлення Новою Поштою.
+Set the exchange rate from {0} to UAH.,Вкажіть курс {0} до UAH.
+This shipment already has a waybill.,Для цього відправлення вже є накладна.
+This shipment has no waybill.,Для цього відправлення немає накладної.
+The parcel is already with Nova Poshta: the waybill can no longer be deleted.,"Посилка вже в Новій Пошті, накладну більше не можна видалити."
+Unknown document.,Невідомий документ.
+Create waybill,Створити накладну
+Print waybill,Друк накладної
+Print sticker,Друк наклейки
+Delete waybill,Видалити накладну
+Delete the Nova Poshta waybill {0}?,Видалити накладну Нової Пошти {0}?
+Enter the recipient's last and first name in Ukrainian letters (at least two words).,Введіть прізвище та ім'я одержувача українськими літерами (щонайменше два слова).
+"Enter the recipient's phone as a Ukrainian number, for example 0501234567.","Введіть телефон одержувача як український номер, наприклад 0501234567."
+Every parcel needs a weight.,Для кожного місця потрібна вага.
+Add at least one parcel.,Додайте щонайменше одне місце.
+"Choose how the parcel is delivered: to a branch, a parcel locker or the door.","Оберіть спосіб доставки: до відділення, до поштомата чи за адресою."
+Choose the recipient's city.,Оберіть місто одержувача.
+Enter the street and the house of the recipient.,Введіть вулицю і будинок одержувача.
+Choose the recipient's branch or parcel locker.,Оберіть відділення або поштомат одержувача.
+Load the sender and choose the sender city in the Nova Poshta account.,Завантажте відправника й оберіть місто відправника в обліковому записі Нової Пошти.
+Choose the sender branch or load the sender address in the Nova Poshta account.,Оберіть відділення відправника або завантажте адресу відправника в обліковому записі Нової Пошти.
+The declared value must be greater than 0.,Оголошена вартість має бути більшою за 0.
+Nova Poshta did not return the waybill number. Check the waybills in your Nova Poshta account.,Нова Пошта не повернула номер накладної. Перевірте накладні у вашому кабінеті Нової Пошти.
+This shipment has no waybill number.,Для цього відправлення немає номера накладної.
+The branch is not in the chosen city.,Відділення не в обраному місті.
+This branch is closed. Choose another one.,Це відділення закрите. Оберіть інше.
+"The branch type does not match the delivery: choose a branch or a parcel locker.","Тип відділення не відповідає доставці: оберіть відділення або поштомат."
+Nova Poshta did not return the PDF. Try again in a few minutes.,Нова Пошта не повернула PDF. Спробуйте ще раз за кілька хвилин.

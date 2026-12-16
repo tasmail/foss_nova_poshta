@@ -16,3 +16,17 @@ himself; it is never written into a chat, a file or a command line. Every waybil
    disabled, not deleted.
 5. In the account choose the sender city and a branch: only the branches of that city are offered; save.
 6. As a user with the Sales User role only: the account and the settings cannot be opened.
+
+## 2. Order and waybill
+
+1. Create a Shipping Rule (selling, any price) and tick "Nova Poshta delivery". On a new Sales Order pick it: the Nova
+   Poshta block appears (it is hidden with another rule). Fill a city, a branch (only branches of the city are offered; for
+   "To parcel locker" only parcel lockers), a fictional recipient in Ukrainian letters and a phone. Submit.
+2. Make a Delivery Note from it and submit; then "Create > Shipment": the block, the pickup date and the amount to collect
+   are filled. Add a parcel, save, submit.
+3. **key**: "Create waybill": the number, cost and status "Booked" appear, the waybill PDF is attached; the Delivery Note
+   and the Sales Order show the number. "Print sticker" attaches and opens the 100x100 sticker.
+4. Change the branch on the submitted Shipment and save: refused while the waybill exists. Cancel: refused.
+5. **key**: "Delete waybill": the fields are cleared, the PDFs removed; the same day, check in the Nova Poshta cabinet that
+   it is gone. Repeat with "To the door", with "To parcel locker", with two parcels, with payment control.
+6. As a Stock User: the waybill buttons are refused.
