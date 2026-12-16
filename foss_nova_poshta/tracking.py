@@ -127,8 +127,11 @@ def track_shipments():
 		numbers = list(dict.fromkeys([r.awb_number for r in rows] + [_return_asks(r) for r in returns]))
 		try:
 			states = tracking.track(frappe_glue.client_for(account), numbers, account.sender_phone)
-		except NovaPoshtaError as error:
-			frappe.log_error(title="Nova Poshta tracking", message=error.message)
+		except (NovaPoshtaError, frappe.ValidationError) as error:
+			# One account without a key or with a carrier error must not stop the other companies.
+			frappe.log_error(
+				title="Nova Poshta tracking", message=getattr(error, "message", None) or str(error)
+			)
 			continue
 		for row in rows:
 			if row.awb_number in states:
