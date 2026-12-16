@@ -37,6 +37,15 @@ standard ERPNext documents.
   Notification "Nova Poshta tracking number" on the Shipment (sent when the waybill number appears, to the delivery contact),
   switched off. They are created once and never changed by the app: switch the Notification on and edit the texts as you
   like.
+- **Registry.** The Shipment list action "Add to Nova Poshta registry" puts the selected booked shipments of one company
+  into one new carrier registry; its number is written to each of them (a list filter shows a registry), and "Print
+  registry" attaches the carrier's registry PDF to the shipment.
+- **Estimate.** "Estimate delivery" on a Sales Order and a Shipment shows the carrier's cost and the cash-on-delivery
+  transfer fee; it writes nothing.
+- **Returns.** A refused or uncollected parcel: the number of the carrier's return waybill is stored and its status
+  followed. A delivered parcel the customer sends back: "Create return waybill" asks the carrier to bring it back to the
+  sender's address; the return is then followed the same way. The stock and the money side stay standard (a sales return
+  and, if needed, a credit note made by the staff).
 
 How to check it on a test site: `docs/qa-test.md`.
 

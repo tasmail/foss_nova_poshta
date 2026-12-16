@@ -38,3 +38,12 @@ himself; it is never written into a chat, a file or a command line. Every waybil
 2. In **Notification** "Nova Poshta tracking number" is off. Switch it on, give the Delivery Note's contact a test mailbox
    you own, make a new waybill: the mail with the number is queued (Email Queue) in the standard mail wrapper.
 3. In **Scheduled Job Type** the hourly `track_shipments` and the daily `sync_directories` are listed.
+
+## 4. Registry, estimate, returns
+
+1. **key**: in the Shipment list select two booked shipments of one company, "Add to Nova Poshta registry": one registry
+   number on both; "Print registry" on one of them attaches the registry PDF.
+2. **key**: "Estimate delivery" on the Sales Order and on the Shipment: a dialog with the delivery cost and the transfer
+   fee; nothing on the document changes.
+3. **key**: on a delivered shipment "Create return waybill": the return number appears; after the next hourly run the
+   return waybill number and its status. A refused parcel shows the return number by itself.

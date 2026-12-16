@@ -117,4 +117,26 @@ This branch is closed. Choose another one.,Це відділення закри�
 "The branch type does not match the delivery: choose a branch or a parcel locker.","Тип відділення не відповідає доставці: оберіть відділення або поштомат."
 Nova Poshta did not return the PDF. Try again in a few minutes.,Нова Пошта не повернула PDF. Спробуйте ще раз за кілька хвилин.
 Update status,Оновити статус
+Registry number,Номер реєстру
+Return number,Номер повернення
+Return status,Статус повернення
+Add to Nova Poshta registry,Додати до реєстру Нової Пошти
+Print registry,Друк реєстру
+Estimate delivery,Розрахувати доставку
+Nova Poshta estimate,Розрахунок Нової Пошти
+"Delivery: {0} UAH. Cash on delivery transfer: {1} UAH. Nothing was saved.","Доставка: {0} грн. Переказ накладеного платежу: {1} грн. Нічого не збережено."
+Create return waybill,Створити повернення
+Ask Nova Poshta to bring this parcel back to you?,Замовити в Нової Пошти повернення цієї посилки до вас?
+Shipment {0} has no open Nova Poshta waybill.,Відправлення {0} не має відкритої накладної Нової Пошти.
+Shipment {0} is already in registry {1}.,Відправлення {0} вже в реєстрі {1}.
+Select the shipments first.,Спершу оберіть відправлення.
+Select the shipments of one company.,Оберіть відправлення однієї компанії.
+"Registry {0}: {1} shipments added.","Реєстр {0}: додано відправлень: {1}."
+This shipment is not in a registry.,Цього відправлення немає в реєстрі.
+A return can be made only for a delivered parcel.,Повернення можливе лише для отриманої посилки.
+A return already exists: {0}.,Повернення вже є: {0}.
+"Choose the sender city in the Nova Poshta account and the recipient's city.","Оберіть місто відправника в обліковому записі Нової Пошти і місто одержувача."
+Nova Poshta did not return a price.,Нова Пошта не повернула ціну.
+Nova Poshta does not allow a return of this parcel.,Нова Пошта не дозволяє повернення цієї посилки.
+Nova Poshta did not return the number of the return order.,Нова Пошта не повернула номер заявки на повернення.
 Payment control needs an amount to collect greater than 0.,Для контролю оплати сума до сплати має бути більшою за 0.

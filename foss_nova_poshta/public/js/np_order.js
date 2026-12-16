@@ -41,7 +41,30 @@
 				},
 			}));
 		},
-		refresh: toggle,
+		refresh(frm) {
+			toggle(frm);
+			if (frm.doctype === "Sales Order" && !frm.is_new() && frm.doc.np_city) {
+				frm.add_custom_button(
+					__("Estimate delivery"),
+					() =>
+						frappe.call({
+							method: "foss_nova_poshta.actions.estimate",
+							args: { doctype: frm.doctype, name: frm.doc.name },
+							freeze: true,
+						}).then((r) => {
+							if (!r.message) return;
+							frappe.msgprint({
+								title: __("Nova Poshta estimate"),
+								message: __("Delivery: {0} UAH. Cash on delivery transfer: {1} UAH. Nothing was saved.", [
+									format_number(r.message.cost, null, 2),
+									format_number(r.message.cod_fee, null, 2),
+								]),
+							});
+						}),
+					__("Nova Poshta")
+				);
+			}
+		},
 		shipping_rule: toggle,
 		np_city(frm) {
 			frm.set_value("np_branch", "");

@@ -31,7 +31,7 @@ def test_the_hourly_job_writes_the_status_everywhere(ready):  # noqa: F811
 	assert frappe.db.get_value("Delivery Note", note.name, "np_status") == "Прибув у відділення"
 	assert frappe.db.get_value("Sales Order", order.name, "np_status") == "Прибув у відділення"
 	(call,) = transport.calls("TrackingDocument.getStatusDocuments")
-	assert call["Documents"] == [{"DocumentNumber": "20400000000001", "Phone": "380000000001"}]
+	assert {"DocumentNumber": "20400000000001", "Phone": "380000000001"} in call["Documents"]
 
 	transport.answers["TrackingDocument.getStatusDocuments"] = answer("9", "Відправлення отримано")
 	np_tracking.track_shipments()
@@ -39,7 +39,10 @@ def test_the_hourly_job_writes_the_status_everywhere(ready):  # noqa: F811
 	assert (ship.tracking_status, ship.status) == ("Delivered", "Completed")
 	count = len(transport.calls("TrackingDocument.getStatusDocuments"))
 	np_tracking.track_shipments()
-	assert len(transport.calls("TrackingDocument.getStatusDocuments")) == count  # final: no longer asked
+	later = transport.calls("TrackingDocument.getStatusDocuments")[count:]
+	assert all(
+		d["DocumentNumber"] != ship.awb_number for c in later for d in c["Documents"]
+	)  # final: no longer asked
 
 
 def test_a_refused_parcel_is_returned(ready):  # noqa: F811

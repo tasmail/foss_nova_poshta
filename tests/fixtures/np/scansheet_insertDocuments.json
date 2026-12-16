@@ -1,0 +1,31 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Ref": "00000000-0000-4000-8000-000000000501",
+   "Number": "105-00000001",
+   "Date": "16.12.2026",
+   "Description": "",
+   "Errors": [],
+   "Warnings": [],
+   "Success": [
+    {
+     "Ref": "00000000-0000-4000-8000-000000000401",
+     "Number": "20400000000001"
+    }
+   ],
+   "Data": {
+    "Errors": [],
+    "Warnings": [],
+    "Success": []
+   }
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": [],
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

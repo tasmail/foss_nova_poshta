@@ -2,14 +2,30 @@
 (() => {
 	const M = "foss_nova_poshta.shipment.";
 
-	function call(frm, method, args, after) {
+	function call(frm, method, args, after, full_method) {
 		return frappe.call({
-			method: M + method,
+			method: full_method || M + method,
 			args: Object.assign({ shipment: frm.doc.name }, args || {}),
 			freeze: true,
-			callback: (r) => (after ? after(r) : frm.reload_doc()),
+			callback: (r) => {
+				if (after) return after(r);
+				if (typeof r.message === "string" && r.message.startsWith("/private/files/")) window.open(r.message);
+				frm.reload_doc();
+			},
 		});
 	}
+
+	frappe.np_estimate = (doctype, name) =>
+		frappe.call({ method: "foss_nova_poshta.actions.estimate", args: { doctype, name }, freeze: true }).then((r) => {
+			if (!r.message) return;
+			frappe.msgprint({
+				title: __("Nova Poshta estimate"),
+				message: __("Delivery: {0} UAH. Cash on delivery transfer: {1} UAH. Nothing was saved.", [
+					format_number(r.message.cost, null, 2),
+					format_number(r.message.cod_fee, null, 2),
+				]),
+			});
+		});
 
 	function open_pdf(frm, kind) {
 		call(frm, "print_document", { kind }, (r) => {
@@ -20,6 +36,28 @@
 
 	function add_buttons(frm) {
 		const group = __("Nova Poshta");
+		frm.add_custom_button(
+			__("Estimate delivery"),
+			() => frappe.np_estimate("Shipment", frm.doc.name),
+			group
+		);
+		if (frm.doc.np_registry_ref) {
+			frm.add_custom_button(
+				__("Print registry"),
+				() => call(frm, "", {}, null, "foss_nova_poshta.actions.print_registry"),
+				group
+			);
+		}
+		if (frm.doc.tracking_status === "Delivered" && !frm.doc.np_return_number) {
+			frm.add_custom_button(
+				__("Create return waybill"),
+				() =>
+					frappe.confirm(__("Ask Nova Poshta to bring this parcel back to you?"), () =>
+						call(frm, "", {}, null, "foss_nova_poshta.actions.create_return")
+					),
+				group
+			);
+		}
 		if (!frm.doc.awb_number) {
 			frm.add_custom_button(__("Create waybill"), () => call(frm, "create_waybill"), group);
 			return;
