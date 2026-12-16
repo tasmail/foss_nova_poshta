@@ -28,6 +28,15 @@ standard ERPNext documents.
   parcel is not handed over. The delivery fields can be corrected on the submitted Shipment until a waybill exists; a
   Shipment with a waybill cannot be cancelled. The recipient's name must be in Ukrainian letters, at least two words.
   Making waybills follows the standard permissions of Shipment (Stock Manager, System Manager).
+- **Tracking.** An hourly job asks Nova Poshta for the status of every open waybill (100 numbers per call, per account)
+  and writes it to the Shipment (`tracking_status`: In Progress, Delivered or Returned; `status`: Booked or Completed; the
+  carrier's text and code) and the carrier's text to the Delivery Note and the Sales Order. "Update status" does the same for
+  one Shipment. A waybill deleted at the carrier is cleared; "Lost" is never set; the standard delivery status of the order
+  and the note is not touched. A number the carrier does not find is no longer asked three days after the pickup date.
+- **Tracking mail.** The app creates the Email Templates "Nova Poshta tracking number (uk)" and "(en)" and a
+  Notification "Nova Poshta tracking number" on the Shipment (sent when the waybill number appears, to the delivery contact),
+  switched off. They are created once and never changed by the app: switch the Notification on and edit the texts as you
+  like.
 
 How to check it on a test site: `docs/qa-test.md`.
 
