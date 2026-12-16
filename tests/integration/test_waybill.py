@@ -5,11 +5,11 @@ from foss_nova_poshta import jobs
 from foss_nova_poshta import shipment as np_shipment
 from foss_nova_poshta.setup import install
 from foss_nova_poshta.setup.fields import custom_fields
-from tests.fakes import FAKE_KEY, fixture
+from tests.fakes import FAKE_KEY, FIXTURES, fixture
 from tests.integration import world
 from tests.integration.conftest import directory_answers, enable, make_account, make_user, use_transport
 
-PDF = b"%PDF-1.4 fake"
+PDF = (FIXTURES.parent / "blank.pdf").read_bytes()
 
 
 @pytest.fixture
@@ -78,7 +78,7 @@ def test_the_fields_go_from_quotation_to_order_to_shipment_and_results_do_not(re
 
 	submitted = world.sales_order()
 	frappe.db.set_value("Sales Order", submitted.name, "np_waybill_number", "20400000000009")
-	copy = frappe.copy_doc(frappe.get_doc("Sales Order", submitted.name))
+	copy = frappe.copy_doc(frappe.get_doc("Sales Order", submitted.name), ignore_no_copy=False)
 	assert not copy.np_waybill_number and copy.np_city == world.CITY_B
 
 	ship = world.shipment(world.delivery_note(submitted))
