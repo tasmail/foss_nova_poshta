@@ -1,0 +1,247 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "enabled",
+  "api_key",
+  "sender_section",
+  "load_sender",
+  "sender_ref",
+  "sender_name",
+  "contact_ref",
+  "contact_name",
+  "sender_phone",
+  "sender_column",
+  "sender_pickup",
+  "sender_city",
+  "sender_branch",
+  "sender_address_ref",
+  "sender_address",
+  "defaults_section",
+  "payer",
+  "payment_method",
+  "cargo_type",
+  "description",
+  "payment_control",
+  "defaults_column",
+  "box_width",
+  "box_length",
+  "box_height",
+  "box_weight",
+  "pickup_from",
+  "pickup_to"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API key",
+   "reqd": 1,
+   "length": 64,
+   "description": "The key of your Nova Poshta business account. It stays on the server."
+  },
+  {
+   "fieldname": "sender_section",
+   "fieldtype": "Section Break",
+   "label": "Sender"
+  },
+  {
+   "fieldname": "load_sender",
+   "fieldtype": "Button",
+   "label": "Load sender from Nova Poshta"
+  },
+  {
+   "fieldname": "sender_ref",
+   "fieldtype": "Data",
+   "label": "Sender reference",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "sender_name",
+   "fieldtype": "Data",
+   "label": "Sender",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contact_ref",
+   "fieldtype": "Data",
+   "label": "Contact person reference",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Contact person",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender_phone",
+   "fieldtype": "Data",
+   "label": "Sender phone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sender_pickup",
+   "fieldtype": "Select",
+   "label": "Hand over parcels",
+   "options": "At a branch\nFrom the address",
+   "default": "At a branch"
+  },
+  {
+   "fieldname": "sender_city",
+   "fieldtype": "Link",
+   "label": "Sender city",
+   "options": "Nova Poshta City"
+  },
+  {
+   "fieldname": "sender_branch",
+   "fieldtype": "Link",
+   "label": "Sender branch",
+   "options": "Nova Poshta Branch",
+   "depends_on": "eval:doc.sender_pickup=='At a branch'"
+  },
+  {
+   "fieldname": "sender_address_ref",
+   "fieldtype": "Data",
+   "label": "Sender address reference",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "sender_address",
+   "fieldtype": "Data",
+   "label": "Sender address",
+   "read_only": 1,
+   "depends_on": "eval:doc.sender_pickup=='From the address'"
+  },
+  {
+   "fieldname": "defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "payer",
+   "fieldtype": "Select",
+   "label": "Delivery paid by",
+   "options": "Recipient\nSender",
+   "default": "Recipient"
+  },
+  {
+   "fieldname": "payment_method",
+   "fieldtype": "Select",
+   "label": "Payment method",
+   "options": "Cash\nNon-cash",
+   "default": "Cash"
+  },
+  {
+   "fieldname": "cargo_type",
+   "fieldtype": "Select",
+   "label": "Cargo type",
+   "options": "Parcel\nCargo\nDocuments\nPallet\nTiresWheels",
+   "default": "Parcel"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description of contents"
+  },
+  {
+   "fieldname": "payment_control",
+   "fieldtype": "Check",
+   "label": "Payment control instead of cash on delivery",
+   "default": "0"
+  },
+  {
+   "fieldname": "defaults_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "box_width",
+   "fieldtype": "Float",
+   "label": "Box width, cm",
+   "default": "20"
+  },
+  {
+   "fieldname": "box_length",
+   "fieldtype": "Float",
+   "label": "Box length, cm",
+   "default": "20"
+  },
+  {
+   "fieldname": "box_height",
+   "fieldtype": "Float",
+   "label": "Box height, cm",
+   "default": "5"
+  },
+  {
+   "fieldname": "box_weight",
+   "fieldtype": "Float",
+   "label": "Box weight, kg",
+   "default": "0.5"
+  },
+  {
+   "fieldname": "pickup_from",
+   "fieldtype": "Time",
+   "label": "Pickup from",
+   "default": "09:00"
+  },
+  {
+   "fieldname": "pickup_to",
+   "fieldtype": "Time",
+   "label": "Pickup to",
+   "default": "17:00"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nova Poshta",
+ "name": "Nova Poshta Account",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:company",
+ "naming_rule": "By fieldname"
+}

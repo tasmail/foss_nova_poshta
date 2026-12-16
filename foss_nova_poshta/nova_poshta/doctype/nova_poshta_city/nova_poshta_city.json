@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "city_name",
+  "area",
+  "settlement_type",
+  "city_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "city_name",
+   "fieldtype": "Data",
+   "label": "City",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "area",
+   "fieldtype": "Data",
+   "label": "Region",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "settlement_type",
+   "fieldtype": "Data",
+   "label": "Settlement type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "city_id",
+   "fieldtype": "Data",
+   "label": "City ID",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nova Poshta",
+ "name": "Nova Poshta City",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "Prompt",
+ "in_create": 1,
+ "title_field": "city_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "city_name,area",
+ "read_only": 1
+}

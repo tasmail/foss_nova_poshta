@@ -1,0 +1,18 @@
+from foss_nova_poshta import hooks
+
+
+def test_the_app_needs_erpnext_and_not_the_shop():
+	assert hooks.required_apps == ["erpnext"]
+
+
+def test_the_directory_job_is_daily_long():
+	assert hooks.scheduler_events["daily_long"] == ["foss_nova_poshta.jobs.sync_directories"]
+
+
+def test_the_translations_have_two_columns():
+	import csv
+	from pathlib import Path
+
+	path = Path(hooks.__file__).parent / "translations" / "uk.csv"
+	rows = list(csv.reader(path.open(encoding="utf-8")))
+	assert rows and all(len(row) == 2 and row[0] and row[1] for row in rows)

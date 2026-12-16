@@ -1,0 +1,64 @@
+Nova Poshta Delivery,Доставка Новою Поштою
+Nova Poshta,Нова Пошта
+Nova Poshta Settings,Налаштування Нової Пошти
+Nova Poshta Account,Обліковий запис Нової Пошти
+Nova Poshta City,Місто Нової Пошти
+Nova Poshta Branch,Відділення Нової Пошти
+Include parcel lockers,Включати поштомати
+Last directory update,Останнє оновлення довідників
+Update directories now,Оновити довідники зараз
+"While off, no Nova Poshta job runs and no Nova Poshta button is shown.","Поки вимкнено, Нова Пошта не оновлюється і її кнопки не діють."
+API key,API-ключ
+"The key of your Nova Poshta business account. It stays on the server.","Ключ вашого бізнес-кабінету Нової Пошти. Він зберігається лише на сервері."
+Sender,Відправник
+Load sender from Nova Poshta,Завантажити відправника з Нової Пошти
+Contact person,Контактна особа
+Sender phone,Телефон відправника
+Hand over parcels,Передача посилок
+At a branch,У відділенні
+From the address,З адреси
+Sender city,Місто відправника
+Sender branch,Відділення відправника
+Sender address,Адреса відправника
+Defaults,Типові значення
+Delivery paid by,Доставку оплачує
+Recipient,Одержувач
+Payment method,Спосіб оплати
+Cash,Готівка
+Non-cash,Безготівково
+Cargo type,Тип вантажу
+Parcel,Посилка
+Cargo,Вантаж
+Documents,Документи
+Pallet,Палети
+TiresWheels,Шини та диски
+Description of contents,Опис вмісту
+Payment control instead of cash on delivery,Контроль оплати замість накладеного платежу
+"Box width, cm","Ширина коробки, см"
+"Box length, cm","Довжина коробки, см"
+"Box height, cm","Висота коробки, см"
+"Box weight, kg","Вага коробки, кг"
+Pickup from,Забір з
+Pickup to,Забір до
+City,Місто
+Region,Область
+Settlement type,Тип населеного пункту
+Branch,Відділення
+Cargo branch,Вантажне відділення
+Parcel locker,Поштомат
+"Maximum weight, kg","Максимальна вага, кг"
+The branch is no longer in the Nova Poshta directory.,Відділення більше немає в довіднику Нової Пошти.
+Nova Poshta is switched off in Nova Poshta Settings.,Нову Пошту вимкнено в налаштуваннях Нової Пошти.
+Enter the API key in Nova Poshta Account {0}.,Введіть API-ключ в обліковому записі Нової Пошти {0}.
+There is no enabled Nova Poshta Account for company {0}.,Для компанії {0} немає увімкненого облікового запису Нової Пошти.
+Add an enabled Nova Poshta Account with its API key first.,Спершу додайте увімкнений обліковий запис Нової Пошти з API-ключем.
+The directories are being updated. This can take several minutes.,Довідники оновлюються. Це може тривати кілька хвилин.
+The sender branch is not in the sender city.,Відділення відправника не в місті відправника.
+Pickup to must be later than pickup from.,"Час «Забір до» має бути пізніше, ніж «Забір з»."
+Save the account first.,Спершу збережіть обліковий запис.
+Choose the sender,Оберіть відправника
+No sender was found for this key in Nova Poshta.,Для цього ключа в Новій Пошті не знайдено відправника.
+The chosen sender does not belong to this key.,Обраний відправник не належить цьому ключу.
+"The sender's Nova Poshta branch was not found. Check that the branch is open and choose another one if it is not.","Відділення відправника Нової Пошти не знайдено. Перевірте, чи працює відділення, і за потреби оберіть інше."
+"The recipient's Nova Poshta branch was not found. Check that the branch is open and choose another one if it is not.","Відділення одержувача Нової Пошти не знайдено. Перевірте, чи працює відділення, і за потреби оберіть інше."
+"Nova Poshta does not answer now. Nothing was changed; try again in a few minutes.","Нова Пошта зараз не відповідає. Нічого не змінено; спробуйте ще раз за кілька хвилин."

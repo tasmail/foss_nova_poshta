@@ -1,0 +1,58 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Description": "Вигадане",
+   "DescriptionRu": "Вигадане",
+   "Ref": "00000000-0000-4000-8000-000000000101",
+   "Delivery1": "1",
+   "Delivery2": "1",
+   "Delivery3": "1",
+   "Delivery4": "1",
+   "Delivery5": "1",
+   "Delivery6": "1",
+   "Delivery7": "0",
+   "Area": "00000000-0000-4000-8000-000000000901",
+   "SettlementType": "00000000-0000-4000-8000-000000000902",
+   "IsBranch": "0",
+   "PreventEntryNewStreetsUser": "0",
+   "CityID": "9001",
+   "SettlementTypeDescription": "місто",
+   "SettlementTypeDescriptionRu": "город",
+   "SpecialCashCheck": 1,
+   "AreaDescription": "Вигадана",
+   "AreaDescriptionRu": "Вигадана"
+  },
+  {
+   "Description": "Казкове",
+   "DescriptionRu": "Казкове",
+   "Ref": "00000000-0000-4000-8000-000000000102",
+   "Delivery1": "1",
+   "Delivery2": "1",
+   "Delivery3": "1",
+   "Delivery4": "1",
+   "Delivery5": "1",
+   "Delivery6": "1",
+   "Delivery7": "0",
+   "Area": "00000000-0000-4000-8000-000000000901",
+   "SettlementType": "00000000-0000-4000-8000-000000000902",
+   "IsBranch": "0",
+   "PreventEntryNewStreetsUser": "0",
+   "CityID": "9002",
+   "SettlementTypeDescription": "місто",
+   "SettlementTypeDescriptionRu": "город",
+   "SpecialCashCheck": 1,
+   "AreaDescription": "Казкова",
+   "AreaDescriptionRu": "Казкова"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 2
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

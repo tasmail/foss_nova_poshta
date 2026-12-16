@@ -1,0 +1,31 @@
+{
+ "success": true,
+ "data": [
+  {
+   "SiteKey": "3",
+   "Description": "Вантажне відділення №3: вул. Казкова, 3",
+   "ShortAddress": "вул. Вигадана, 1",
+   "Phone": "380000000009",
+   "TypeOfWarehouse": "9a68df70-0267-42a8-bb5c-37f427e36ee4",
+   "Ref": "00000000-0000-4000-8000-000000000211",
+   "Number": "3",
+   "CityRef": "00000000-0000-4000-8000-000000000101",
+   "CityDescription": "Вигадане",
+   "SettlementRef": "00000000-0000-4000-8000-000000000903",
+   "SettlementAreaDescription": "Вигадана",
+   "TotalMaxWeightAllowed": "1000",
+   "PlaceMaxWeightAllowed": "0",
+   "WarehouseStatus": "Working",
+   "CategoryOfWarehouse": "Branch"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 1
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

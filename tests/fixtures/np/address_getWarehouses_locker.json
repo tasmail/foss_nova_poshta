@@ -1,0 +1,31 @@
+{
+ "success": true,
+ "data": [
+  {
+   "SiteKey": "4001",
+   "Description": "Поштомат №4001: вул. Уявна, 4001",
+   "ShortAddress": "вул. Вигадана, 1",
+   "Phone": "380000000009",
+   "TypeOfWarehouse": "f9316480-5f2d-425d-bc2c-ac7cd29decf0",
+   "Ref": "00000000-0000-4000-8000-000000000221",
+   "Number": "4001",
+   "CityRef": "00000000-0000-4000-8000-000000000101",
+   "CityDescription": "Вигадане",
+   "SettlementRef": "00000000-0000-4000-8000-000000000903",
+   "SettlementAreaDescription": "Вигадана",
+   "TotalMaxWeightAllowed": "20",
+   "PlaceMaxWeightAllowed": "0",
+   "WarehouseStatus": "Working",
+   "CategoryOfWarehouse": "Branch"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 1
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

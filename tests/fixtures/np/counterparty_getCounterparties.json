@@ -1,0 +1,28 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Ref": "00000000-0000-4000-8000-000000000301",
+   "Description": "ФОП Вигаданий Іван",
+   "FirstName": "Іван",
+   "MiddleName": "",
+   "LastName": "Вигаданий",
+   "Counterparty": "00000000-0000-4000-8000-000000000301",
+   "OwnershipForm": "00000000-0000-4000-8000-000000000904",
+   "OwnershipFormDescription": "ФОП",
+   "EDRPOU": "0000000000",
+   "CounterpartyType": "PrivatePerson",
+   "City": "00000000-0000-4000-8000-000000000101",
+   "CityDescription": "Вигадане"
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 1
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

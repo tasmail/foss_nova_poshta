@@ -1,0 +1,20 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Ref": "00000000-0000-4000-8000-000000000321",
+   "Description": "вул. Вигадана, 1",
+   "StreetsType": "00000000-0000-4000-8000-000000000905",
+   "StreetsTypeDescription": "вул."
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 1
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}

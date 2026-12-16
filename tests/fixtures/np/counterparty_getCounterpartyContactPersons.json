@@ -1,0 +1,23 @@
+{
+ "success": true,
+ "data": [
+  {
+   "Ref": "00000000-0000-4000-8000-000000000311",
+   "Description": "Вигаданий Іван",
+   "Phones": "380000000001",
+   "Email": "",
+   "LastName": "Вигаданий",
+   "FirstName": "Іван",
+   "MiddleName": ""
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "totalCount": 1
+ },
+ "messageCodes": [],
+ "errorCodes": [],
+ "warningCodes": [],
+ "infoCodes": []
+}
