@@ -72,14 +72,16 @@ def test_a_guest_is_refused_every_cart_method():
 			frappe.is_whitelisted(getattr(np_cart, method))
 
 
-def test_the_script_is_added_on_the_cart_page_only(ready):  # noqa: F811
-	shop()
-	frappe.local.path = "cart"
-	assert np_cart.update_website_context({"web_include_js": ["a.js"]}) == {
-		"web_include_js": ["a.js", np_cart.SCRIPT]
-	}
-	frappe.local.path = "orders"
-	assert np_cart.update_website_context({"web_include_js": ["a.js"]}) is None
+def test_nova_poshta_plugs_into_the_shop_delivery_hook(ready):  # noqa: F811
+	world.build()
+	(entry,) = frappe.get_hooks("shop_delivery_carriers", app_name="foss_nova_poshta")
+	assert entry["carrier"] == "Nova Poshta" and frappe.get_attr(entry["applies"])(world.RULE)
+	if "foss_shop_delivery" in frappe.get_installed_apps():
+		from foss_shop_delivery import cart as shop_cart
+
+		assert shop_cart.carrier_for(world.RULE) == entry
+	frappe.db.set_value("Nova Poshta Settings", None, "enabled", 0)
+	assert not np_cart.applies(world.RULE)  # switched off: the shop shows no Nova Poshta block
 
 
 def test_the_buyer_writes_only_the_delivery_of_their_own_cart(ready):  # noqa: F811
@@ -137,11 +139,14 @@ def test_a_cart_without_a_branch_cannot_be_placed(ready):  # noqa: F811
 			.name
 		)
 	quotation = frappe.get_doc("Quotation", name)
-	with pytest.raises(frappe.ValidationError, match="before placing the order"):
-		quotation.submit()
-	quotation.reload()
+	assert not np_cart.is_complete(quotation)
+	if "foss_shop_delivery" in frappe.get_installed_apps():  # the gate of the Shop Delivery app asks this app
+		with pytest.raises(frappe.ValidationError, match="before placing the order"):
+			quotation.submit()
+		quotation.reload()
 	quotation.update(VALUES)
 	quotation.save()
+	assert np_cart.is_complete(quotation)
 	quotation.submit()
 	assert quotation.docstatus == 1
 

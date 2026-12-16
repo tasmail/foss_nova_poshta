@@ -26,11 +26,19 @@ doctype_js = {
 
 doctype_list_js = {"Shipment": "public/js/np_shipment_list.js"}
 
-# The Nova Poshta block of the Webshop cart: its script on the cart page only (nothing happens without the shop).
-update_website_context = ["foss_nova_poshta.cart.update_website_context"]
+# The Nova Poshta block of the Webshop cart, through the Shop Delivery app (`foss_shop_delivery`): it loads the script
+# on the cart page, opens the block for a rule ticked "Nova Poshta delivery" and refuses the order while the block is
+# incomplete. Without that app (or without the shop) this hook is never read.
+shop_delivery_carriers = [
+	{
+		"carrier": "Nova Poshta",
+		"applies": "foss_nova_poshta.cart.applies",
+		"is_complete": "foss_nova_poshta.cart.is_complete",
+		"script": "/assets/foss_nova_poshta/js/np_cart.js",
+	}
+]
 
 doc_events = {
-	"Quotation": {"before_submit": "foss_nova_poshta.cart.before_quotation_submit"},
 	"Shipment": {
 		"before_validate": "foss_nova_poshta.shipment.before_validate",
 		"before_update_after_submit": "foss_nova_poshta.shipment.before_update_after_submit",
