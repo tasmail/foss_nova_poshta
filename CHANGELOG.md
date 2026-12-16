@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The cart's Nova Poshta cost estimate shows again: the server sends the cost formatted by the site's number format, as a
+  website page has no Desk number helpers.
 - The TTN print format's `modified` is bumped, so `bench migrate` loads its new template (Letter Head, one-line
   addresses) on sites that already have it.
 - Fixes from QA: the cart block's texts come translated from the server (a website page has no app translations), its

@@ -122,7 +122,7 @@ $(() => {
 			$e.text(
 				t(
 					"Nova Poshta's own delivery cost for this order is about {0} UAH; it is paid as the delivery terms say.",
-				).replace("{0}", format_number(r.message.cost, null, 2)),
+				).replace("{0}", r.message.cost_text),
 			);
 		});
 	}

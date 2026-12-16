@@ -97,3 +97,13 @@ def test_every_text_of_the_cart_script_is_sent_translated():
 	assert used == set(cart.CART_TEXTS)
 	translated = {row[0] for row in csv.reader((app / "translations" / "uk.csv").open(encoding="utf-8"))}
 	assert set(cart.CART_TEXTS) <= translated
+
+
+def test_the_cart_script_uses_no_desk_only_helper():
+	"""A website page has no Desk boot data: `format_number` and `format_currency` throw there."""
+	from pathlib import Path
+
+	script = Path(__file__).resolve().parent.parent / "foss_nova_poshta" / "public" / "js" / "np_cart.js"
+	text = script.read_text(encoding="utf-8")
+	assert "format_number(" not in text and "format_currency(" not in text
+	assert "r.message.cost_text" in text

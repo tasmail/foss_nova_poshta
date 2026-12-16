@@ -112,6 +112,24 @@ def test_the_buyer_writes_only_the_delivery_of_their_own_cart(ready):  # noqa: F
 	assert frappe.db.get_value("Quotation", bob_cart, "np_street") == "Уявна"
 
 
+def test_the_cart_estimate_comes_with_its_cost_formatted_by_the_server(ready):  # noqa: F811
+	"""A website page has no Desk number helpers: the cart shows the server's text of the cost."""
+	shop()
+	from frappe.utils import fmt_money
+
+	from tests.fakes import fixture
+
+	ready[0].answers["InternetDocument.getDocumentPrice"] = fixture("internetdocument_getDocumentPrice")
+	alice, _alice_cart = buyer("np-alice@example.com", "NP Test Alice")
+	frappe.set_user(alice)
+	np_cart.save_delivery(frappe.as_json(VALUES))
+	frappe.cache.delete_keys("foss_nova_poshta:estimate")
+	first = np_cart.estimate()
+	assert first == {"cost": 97.5, "cod_fee": 50.0, "cost_text": fmt_money(97.5, precision=2)}
+	assert np_cart.estimate() == first  # the cached answer gets its text too
+	frappe.set_user("Administrator")
+
+
 def test_a_wrong_branch_is_refused(ready):  # noqa: F811
 	shop()
 	email, _ = buyer("np-alice@example.com", "NP Test Alice")
