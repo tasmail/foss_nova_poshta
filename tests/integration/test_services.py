@@ -26,10 +26,12 @@ def test_the_estimate_writes_nothing(ready):  # noqa: F811
 	transport, order, _, ship = booked(ready)
 	transport.answers["InternetDocument.getDocumentPrice"] = fixture("internetdocument_getDocumentPrice")
 	modified = frappe.db.get_value("Sales Order", order.name, "modified")
+	frappe.db.set_value("Sales Order", order.name, "advance_paid", 300, update_modified=False)
 	assert actions.estimate("Sales Order", order.name) == {"cost": 97.5, "cod_fee": 50.0}
 	assert actions.estimate("Shipment", ship.name) == {"cost": 97.5, "cod_fee": 50.0}
 	call = transport.calls("InternetDocument.getDocumentPrice")[0]
 	assert call["CityRecipient"] == "00000000-0000-4000-8000-000000000102" and call["RedeliveryCalculate"]
+	assert call["RedeliveryCalculate"]["Amount"] == "700"
 	assert frappe.db.get_value("Sales Order", order.name, "modified") == modified
 	frappe.set_user(make_user("np-nobody@example.com", ["Stock User"]))
 	with pytest.raises(frappe.PermissionError):
@@ -57,6 +59,16 @@ def test_a_return_of_a_delivered_parcel_is_ordered_and_tracked(ready):  # noqa: 
 	ship.reload()
 	assert ship.np_return_status == "Прямує до міста" and ship.np_return_code == "5"
 	assert ship.tracking_status == "Delivered"
+	assert ship.name in [r.name for r in np_tracking.open_returns()]
+	old = frappe.utils.add_days(frappe.utils.now_datetime(), -31)
+	frappe.db.set_value("Shipment", ship.name, "modified", old, update_modified=False)
+	assert ship.name not in [r.name for r in np_tracking.open_returns()]  # asked for 30 days only
+	frappe.db.set_value("Shipment", ship.name, "modified", frappe.utils.now_datetime(), update_modified=False)
+	transport.answers["TrackingDocument.getStatusDocuments"] = answer(
+		"9", "Отримано", number="20400000000004"
+	)
+	np_tracking.track_shipments()
+	assert ship.name not in [r.name for r in np_tracking.open_returns()]  # final: no longer asked
 
 
 def test_a_refused_parcel_gets_its_return_number(ready):  # noqa: F811
