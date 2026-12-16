@@ -35,3 +35,8 @@ def test_the_layout_has_the_blocks_and_needs_no_custom_field():
 def test_no_claim_of_an_approved_form():
 	html = load()["html"].lower()
 	assert "1-тн" not in html and "затверджен" not in html and "наказ" not in html
+
+
+def test_the_letter_head_of_the_site_is_printed_unless_switched_off():
+	html = load()["html"]
+	assert "{%- if letter_head and not no_letterhead %}" in html and "{{ letter_head }}" in html

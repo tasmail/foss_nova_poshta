@@ -70,7 +70,8 @@ def error_from_answer(answer):
 	if isinstance(errors, dict):
 		errors = list(errors.values())
 	text = "; ".join(str(error) for error in errors if error) or "Nova Poshta refused the request."
-	return NovaPoshtaError(f"Nova Poshta: {text}", codes)
+	# No "Nova Poshta: " prefix: the message box is titled "Nova Poshta" (translated), the carrier's text is its own.
+	return NovaPoshtaError(text, codes)
 
 
 class Client:

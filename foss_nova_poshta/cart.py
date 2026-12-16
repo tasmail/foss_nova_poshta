@@ -107,7 +107,7 @@ def get_delivery():
 	"""The block of the session user's cart."""
 	if not frappe_glue.enabled():
 		return {"np_rule": False}
-	return _state(_cart())
+	return {**_state(_cart()), "messages": {text: _(text) for text in cart.CART_TEXTS}}
 
 
 @frappe.whitelist(methods=["POST"])
