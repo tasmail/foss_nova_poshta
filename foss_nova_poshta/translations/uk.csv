@@ -75,8 +75,8 @@ Cash on delivery,Накладений платіж
 Payment control,Контроль оплати
 Waybill number,Номер накладної
 Delivery status,Статус доставки
-"Amount to collect, UAH","Сума до сплати одержувачем, грн"
-The delivery notes minus the advance paid on their sales orders.,Сума видаткових накладних мінус аванс за їхніми замовленнями.
+Amount to collect,Сума до сплати одержувачем
+"The delivery notes minus the advance paid on their sales orders, in the company currency.","Сума видаткових накладних мінус аванс за їхніми замовленнями, у валюті компанії."
 Nova Poshta status code,Код статусу Нової Пошти
 Status checked at,Статус перевірено
 Nova Poshta delivery,Доставка Новою Поштою
@@ -140,3 +140,4 @@ A return already exists: {0}.,Повернення вже є: {0}.
 Nova Poshta did not return a price.,Нова Пошта не повернула ціну.
 Nova Poshta does not allow a return of this parcel.,Нова Пошта не дозволяє повернення цієї посилки.
 Nova Poshta did not return the number of the return order.,Нова Пошта не повернула номер заявки на повернення.
+Payment control needs an amount to collect greater than 0.,Для контролю оплати сума до сплати має бути більшою за 0.

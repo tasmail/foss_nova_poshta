@@ -35,7 +35,7 @@ def http_transport(url, body, timeout):
 		response = requests.post(
 			url, data=body, timeout=timeout, headers={"Content-Type": "application/json"}
 		)
-	except (requests.Timeout, requests.ConnectionError):
+	except requests.RequestException:
 		raise NovaPoshtaError(RETRY_MESSAGE, retry=True) from None
 	try:
 		return response.json()
@@ -49,7 +49,7 @@ def http_pdf(url, timeout):
 
 	try:
 		response = requests.get(url, timeout=timeout)
-	except (requests.Timeout, requests.ConnectionError):
+	except requests.RequestException:
 		raise NovaPoshtaError(RETRY_MESSAGE, retry=True) from None
 	return response.content if response.status_code == 200 else b""
 

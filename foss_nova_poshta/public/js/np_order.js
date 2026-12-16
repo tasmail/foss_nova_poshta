@@ -18,6 +18,12 @@
 				if (!frm.doc.np_recipient_phone && (frm.doc.contact_mobile || frm.doc.contact_phone)) {
 					frm.set_value("np_recipient_phone", frm.doc.contact_mobile || frm.doc.contact_phone);
 				}
+				if (frm.is_new() && !frm.doc.np_payment_control && frm.doc.company) {
+					// The account's default: payment control instead of cash on delivery.
+					frappe.db
+						.get_value("Nova Poshta Account", { company: frm.doc.company, enabled: 1 }, "payment_control")
+						.then((a) => a.message && a.message.payment_control && frm.set_value("np_payment_control", 1));
+				}
 			}
 		});
 	}
