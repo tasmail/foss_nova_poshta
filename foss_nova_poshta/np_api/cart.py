@@ -1,7 +1,7 @@
 """The shop cart's Nova Poshta block: what the buyer may write, checked before it touches the cart. No Frappe here."""
 
 from foss_nova_poshta.np_api.client import NovaPoshtaError
-from foss_nova_poshta.np_api.waybill import TO_DOOR, check_branch
+from foss_nova_poshta.np_api.waybill import TO_DOOR, check_branch, check_recipient_name, normalize_phone
 
 MIN_QUERY = 2
 MAX_ROWS = 20
@@ -24,9 +24,14 @@ def clean_values(values):
 
 def check_values(values, branch):
 	"""The block is complete and consistent: the branch (`{"branch_type", "city", "disabled"}` or None) belongs to the
-	city and fits the delivery; a door delivery has a street and a house."""
+	city and fits the delivery; a door delivery has a street and a house. A recipient's name and phone, when given, are
+	the ones a waybill accepts (the phone is stored as 380XXXXXXXXX)."""
 	if not values.get("np_service_type") or not values.get("np_city"):
 		raise NovaPoshtaError("Choose how and where Nova Poshta delivers the order.")
+	if values.get("np_recipient_name"):
+		values["np_recipient_name"] = check_recipient_name(values["np_recipient_name"])
+	if values.get("np_recipient_phone"):
+		values["np_recipient_phone"] = normalize_phone(values["np_recipient_phone"])
 	if values["np_service_type"] == TO_DOOR:
 		if not (values.get("np_street") and values.get("np_house")):
 			raise NovaPoshtaError("Enter the street and the house of the recipient.")

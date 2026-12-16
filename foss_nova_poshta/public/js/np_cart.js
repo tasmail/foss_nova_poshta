@@ -117,6 +117,11 @@ $(() => {
 		});
 	}
 
+	// Anything typed after the last save must be saved before the order can be placed.
+	$block.on("input change", "input, select", () => {
+		state.complete = false;
+		gate();
+	});
 	$block.on("change", ".np-service", () => {
 		toggle_groups();
 		load_branches();
@@ -163,7 +168,8 @@ $(() => {
 		});
 	});
 
-	// The cart re-renders after a new delivery rule is chosen: show or hide the block again.
+	// Stock Webshop 15 picks the shipping rule itself; a shop whose cart lets the buyer choose a rule calls
+	// apply_shipping_rule, and the block follows the new rule.
 	const cart = window.webshop && webshop.webshop && webshop.webshop.shopping_cart;
 	if (cart && cart.apply_shipping_rule) {
 		const apply = cart.apply_shipping_rule;

@@ -51,10 +51,12 @@ himself; it is never written into a chat, a file or a command line. Every waybil
 ## 5. Shop checkout (a site with Webshop)
 
 1. Add the Nova Poshta Shipping Rule to the shop's shipping rules (with the country of the test addresses). Sign in as a
-   test customer, add an item, open the cart, choose the Nova Poshta rule: the block appears under the order summary
-   (1280 and 375 px wide, Ukrainian and English). With another rule it is hidden.
+   test customer, add an item, open the cart (the shop applies the Nova Poshta rule): the block appears above the order
+   summary, with the recipient and phone of the customer's contact (1280 and 375 px wide, Ukrainian and English).
+   With another rule it is hidden.
 2. Type two letters of a city, pick it, pick a branch (or a parcel locker, or the door and an address), the recipient and
-   the phone, "Save delivery". **key**: the carrier's estimated cost is shown below.
+   the phone, "Save delivery". **key**: the carrier's estimated cost is shown below. A Latin name or a foreign phone is
+   refused; changing the branch after saving disables "Place order" until the block is saved again.
 3. Without a branch "Place order" is disabled; forcing it is refused by the server. With the block complete the order is
    placed and the Sales Order carries the delivery fields.
 4. `curl -s -o /dev/null -w '%{http_code}' -X POST <site>/api/method/foss_nova_poshta.cart.save_delivery` without a

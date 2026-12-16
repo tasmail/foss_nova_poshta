@@ -87,6 +87,7 @@ def test_the_buyer_writes_only_the_delivery_of_their_own_cart(ready):  # noqa: F
 	alice, alice_cart = buyer("np-alice@example.com", "NP Test Alice")
 	bob, bob_cart = buyer("np-bob@example.com", "NP Test Bob")
 	frappe.set_user(alice)
+	assert np_cart.get_delivery()["np_recipient_name"] == "NP Test Alice"  # from the cart's contact
 	state = np_cart.save_delivery(frappe.as_json({**VALUES, "party_name": "NP Test Bob", "grand_total": 1}))
 	assert state["complete"] and state["np_rule"] and state["branch_label"]
 	frappe.set_user("Administrator")
@@ -109,6 +110,8 @@ def test_a_wrong_branch_is_refused(ready):  # noqa: F811
 	frappe.set_user(email)
 	with pytest.raises(frappe.ValidationError, match="not in the chosen city"):
 		np_cart.save_delivery(frappe.as_json({**VALUES, "np_branch": world.BRANCH_A}))
+	with pytest.raises(frappe.ValidationError, match="Ukrainian letters"):
+		np_cart.save_delivery(frappe.as_json({**VALUES, "np_recipient_name": "Petro Vygadanenko"}))
 
 
 def test_a_cart_without_a_branch_cannot_be_placed(ready):  # noqa: F811
