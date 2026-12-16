@@ -66,17 +66,21 @@ def test_nothing_is_tracked_while_switched_off(ready):  # noqa: F811
 	assert transport.calls("TrackingDocument.getStatusDocuments") == []
 
 
-def test_the_tracking_mail_exists_switched_off_and_fires_when_on(ready):  # noqa: F811
+def test_the_tracking_mail_exists_switched_off_and_fires_when_on(ready, monkeypatch):  # noqa: F811
+	from frappe.email.doctype.notification.notification import Notification
+
 	notification = frappe.get_doc("Notification", NOTIFICATION)
 	assert notification.enabled == 0 and notification.value_changed == "awb_number"
 	assert frappe.db.exists("Email Template", "Nova Poshta tracking number (en)")
+	sent = []
+	monkeypatch.setattr(Notification, "send", lambda self, doc: sent.append((self.name, doc.awb_number)))
+	booked(ready)
+	assert sent == []  # switched off
 	notification.enabled = 1
 	notification.save()
 	frappe.cache.hdel("notifications", "Shipment")
-	frappe.db.delete("Email Queue")
 	booked(ready)
-	queued = frappe.get_all("Email Queue", fields=["message"])
-	assert any("20400000000001" in (q.message or "") for q in queued)
+	assert sent == [(NOTIFICATION, "20400000000001")]
 
 
 def test_a_user_without_the_right_cannot_update(ready):  # noqa: F811
