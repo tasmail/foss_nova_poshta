@@ -65,8 +65,9 @@ def apply(doc, state):
 
 
 def open_returns():
-	"""Shipments whose return is under way: a return order or waybill that is not final, or a refused parcel whose
-	return waybill number the carrier has not given yet (asked for 30 days after the pickup date)."""
+	"""Shipments whose return is under way: a return order or waybill that is not final (asked for 30 days after the
+	return was requested), or a refused parcel whose return waybill number the carrier has not given yet (asked for 30
+	days after the pickup date)."""
 	rows = frappe.get_all(
 		"Shipment",
 		filters={"docstatus": 1, "service_provider": NP, "awb_number": ["is", "set"], "status": "Completed"},
@@ -78,6 +79,7 @@ def open_returns():
 			"tracking_status",
 			"np_return_number",
 			"np_return_code",
+			"modified",
 		],
 		limit_page_length=0,
 	)
@@ -86,7 +88,8 @@ def open_returns():
 	for r in rows:
 		if r.np_return_number:
 			result = tracking.outcome(r.np_return_code)
-			if not (r.np_return_code and result and result["final"]):
+			final = r.np_return_code and result and result["final"]
+			if not final and str(r.modified) >= recent:
 				out.append(r)
 		elif r.tracking_status == tracking.RETURNED and str(r.pickup_date) >= recent:
 			out.append(r)
