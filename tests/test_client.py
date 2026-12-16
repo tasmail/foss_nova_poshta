@@ -119,3 +119,7 @@ def test_the_http_transport_turns_network_failures_into_a_retry(monkeypatch, fai
 	with pytest.raises(NovaPoshtaError) as caught:
 		client_module.http_transport(API_URL, b"{}", 1)
 	assert caught.value.retry
+
+
+def test_errors_given_as_a_dict():
+	assert error_from_answer({"errors": {"0": "Bad weight"}}).message == "Nova Poshta: Bad weight"

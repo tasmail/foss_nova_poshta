@@ -7,7 +7,7 @@ Nova Poshta Branch,Відділення Нової Пошти
 Include parcel lockers,Включати поштомати
 Last directory update,Останнє оновлення довідників
 Update directories now,Оновити довідники зараз
-"While off, no Nova Poshta job runs and no Nova Poshta button is shown.","Поки вимкнено, Нова Пошта не оновлюється і її кнопки не діють."
+"While off, no Nova Poshta job runs and the Nova Poshta buttons do nothing.","Поки вимкнено, Нова Пошта не оновлюється і її кнопки не діють."
 API key,API-ключ
 "The key of your Nova Poshta business account. It stays on the server.","Ключ вашого бізнес-кабінету Нової Пошти. Він зберігається лише на сервері."
 Sender,Відправник

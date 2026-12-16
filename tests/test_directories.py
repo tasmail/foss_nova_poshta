@@ -145,3 +145,17 @@ def test_load_sender_without_contact_or_address():
 	)
 	result = directories.load_sender(Client(FAKE_KEY, transport=t))
 	assert result["contact_ref"] == "" and result["sender_address_ref"] == ""
+
+
+def test_an_empty_answer_for_a_type_disables_nothing_of_that_type():
+	rows = [{"branch_type": "Branch"}]
+	assert directories.disable_scope(rows, include_parcel_lockers=True) == {"Branch"}
+	assert directories.disable_scope([], include_parcel_lockers=False) == {"Parcel locker"}
+	existing = {
+		"b": {"branch_type": "Branch", "disabled": 0},
+		"l": {"branch_type": "Parcel locker", "disabled": 0},
+	}
+	_, _, missing = directories.plan_sync(
+		existing, [], ("branch_type", "disabled"), disable_missing=True, disable_types={"Branch"}
+	)
+	assert missing == ["b"]

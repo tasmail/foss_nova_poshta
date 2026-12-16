@@ -15,7 +15,7 @@
    "fieldtype": "Check",
    "label": "Enabled",
    "default": "0",
-   "description": "While off, no Nova Poshta job runs and no Nova Poshta button is shown."
+   "description": "While off, no Nova Poshta job runs and the Nova Poshta buttons do nothing."
   },
   {
    "fieldname": "include_parcel_lockers",
