@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- M5: the Nova Poshta block of the Webshop cart (city and branch search, the one write on the buyer's own cart, the
+  carrier's estimate as information) and the server-side check that refuses an incomplete order; CI runs with and
+  without the shop.
+
 - M4: the registry (list action, registry PDF), the price estimate in the Desk, returns (the number of the carrier's
   return of a refused parcel, a return order for a delivered one, both tracked).
 

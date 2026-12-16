@@ -46,6 +46,11 @@ standard ERPNext documents.
   followed. A delivered parcel the customer sends back: "Create return waybill" asks the carrier to bring it back to the
   sender's address; the return is then followed the same way. The stock and the money side stay standard (a sales return
   and, if needed, a credit note made by the staff).
+- **Shop checkout** (with Webshop installed; the app works without it). When the buyer picks a delivery rule ticked "Nova
+  Poshta delivery" in the cart, a block asks for the delivery (branch, parcel locker or the door), the city (search), the
+  branch of that city or the address, the recipient and the phone, and shows the carrier's own cost as information (the
+  price the buyer pays is the rule's). The block saves only the delivery fields of the buyer's own cart; the order cannot
+  be placed while they are missing (a check on the server). The cart script loads on the cart page only.
 
 How to check it on a test site: `docs/qa-test.md`.
 
@@ -53,7 +58,9 @@ How to check it on a test site: `docs/qa-test.md`.
 
 - The key is a Password field, read with `get_password` on the server only; it is never sent to the browser, logged, or put
   in an error text. Requests and answers of the carrier are not logged.
-- No public route writes anything. Every Desk method checks the permission on the document it acts on.
+- No public route writes anything: every cart method is for signed-in users (a guest gets 403), takes no document name and
+  acts on the session user's own draft cart, only on its delivery fields. Every Desk method checks the permission on the
+  document it acts on.
 - The carrier's PDF addresses hold the key: they are fetched on the server only; the browser opens the attached file.
 
 ## Development

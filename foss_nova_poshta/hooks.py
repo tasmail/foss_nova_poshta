@@ -26,7 +26,11 @@ doctype_js = {
 
 doctype_list_js = {"Shipment": "public/js/np_shipment_list.js"}
 
+# The Nova Poshta block of the Webshop cart: its script on the cart page only (nothing happens without the shop).
+update_website_context = ["foss_nova_poshta.cart.update_website_context"]
+
 doc_events = {
+	"Quotation": {"before_submit": "foss_nova_poshta.cart.before_quotation_submit"},
 	"Shipment": {
 		"before_validate": "foss_nova_poshta.shipment.before_validate",
 		"before_update_after_submit": "foss_nova_poshta.shipment.before_update_after_submit",

@@ -140,3 +140,10 @@ A return already exists: {0}.,Повернення вже є: {0}.
 Nova Poshta did not return a price.,Нова Пошта не повернула ціну.
 Nova Poshta does not allow a return of this parcel.,Нова Пошта не дозволяє повернення цієї посилки.
 Nova Poshta did not return the number of the return order.,Нова Пошта не повернула номер заявки на повернення.
+Branch number,Номер відділення
+Save delivery,Зберегти доставку
+"Nova Poshta's own delivery cost for this order is about {0} UAH; it is paid as the delivery terms say.","Вартість доставки Нової Пошти для цього замовлення близько {0} грн; її сплачують згідно з умовами доставки."
+The online shop is not installed.,Інтернет-магазин не встановлено.
+Choose Nova Poshta delivery in the cart first.,Спершу оберіть у кошику доставку Новою Поштою.
+Choose how and where Nova Poshta delivers the order.,"Оберіть, як і куди Нова Пошта доставить замовлення."
+Choose the Nova Poshta city and branch (or the delivery address) before placing the order.,Перед оформленням замовлення оберіть місто й відділення Нової Пошти (або адресу доставки).

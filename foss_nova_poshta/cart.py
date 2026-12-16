@@ -1,0 +1,172 @@
+"""The Nova Poshta block of the Webshop cart. Every method is for signed-in users only (no `allow_guest`): Frappe
+answers a guest with 403. The one write takes no document name: it acts on the session user's own cart."""
+
+import frappe
+from frappe import _
+from frappe.rate_limiter import rate_limit
+from frappe.utils import flt
+
+from foss_nova_poshta import frappe_glue
+from foss_nova_poshta.np_api import cart, services, waybill
+from foss_nova_poshta.np_api.client import NovaPoshtaError
+from foss_nova_poshta.np_api.directories import PARCEL_LOCKER
+from foss_nova_poshta.shipment import is_np_rule
+
+SCRIPT = "/assets/foss_nova_poshta/js/np_cart.js"
+
+
+def shop_installed():
+	return "webshop" in frappe.get_installed_apps()
+
+
+def update_website_context(context):
+	"""Load the cart script on the cart page only, while the shop is installed and Nova Poshta is switched on."""
+	if getattr(frappe.local, "path", None) != "cart" or not shop_installed() or not frappe_glue.enabled():
+		return None
+	return {"web_include_js": [*(context.get("web_include_js") or []), SCRIPT]}
+
+
+def _cart():
+	if not shop_installed():
+		frappe.throw(_("The online shop is not installed."))
+	from webshop.webshop.shopping_cart.cart import _get_cart_quotation
+
+	return _get_cart_quotation()
+
+
+def _state(quotation):
+	values = {field: quotation.get(field) or "" for field in cart.WRITABLE}
+	values["np_rule"] = is_np_rule(quotation.shipping_rule)
+	values["city_label"] = frappe.db.get_value("Nova Poshta City", values["np_city"], "city_name") or ""
+	values["branch_label"] = (
+		frappe.db.get_value("Nova Poshta Branch", values["np_branch"], "description") or ""
+	)
+	values["complete"] = cart.is_complete(values)
+	return values
+
+
+@frappe.whitelist(methods=["GET"])
+@rate_limit(limit=120, seconds=60)
+def search_cities(txt=""):
+	text = cart.query_text(txt)
+	if not text or not frappe_glue.enabled():
+		return []
+	rows = frappe.get_all(
+		"Nova Poshta City",
+		filters={"city_name": ["like", f"{text}%"]},
+		fields=["name", "city_name", "area"],
+		order_by="city_name asc",
+		limit_page_length=cart.MAX_ROWS,
+		ignore_permissions=True,
+	)
+	return [{"value": r.name, "label": f"{r.city_name} ({r.area})" if r.area else r.city_name} for r in rows]
+
+
+@frappe.whitelist(methods=["GET"])
+@rate_limit(limit=120, seconds=60)
+def search_branches(city, service_type, txt=""):
+	if not city or not frappe_glue.enabled():
+		return []
+	filters = {"city": city, "disabled": 0}
+	filters["branch_type"] = PARCEL_LOCKER if service_type == waybill.TO_LOCKER else ["!=", PARCEL_LOCKER]
+	text = (txt or "").strip()
+	or_filters = {"number": ["like", f"{text}%"], "description": ["like", f"%{text}%"]} if text else None
+	rows = frappe.get_all(
+		"Nova Poshta Branch",
+		filters=filters,
+		or_filters=or_filters,
+		fields=["name", "description"],
+		order_by="number asc",
+		limit_page_length=cart.MAX_ROWS,
+		ignore_permissions=True,
+	)
+	return [{"value": r.name, "label": r.description} for r in rows]
+
+
+@frappe.whitelist(methods=["GET"])
+def get_delivery():
+	"""The block of the session user's cart."""
+	if not frappe_glue.enabled():
+		return {"np_rule": False}
+	return _state(_cart())
+
+
+@frappe.whitelist(methods=["POST"])
+def save_delivery(values):
+	"""The one write: only the delivery fields of the session user's own draft cart, after the checks."""
+	frappe_glue.require_enabled()
+	quotation = _cart()
+	if quotation.docstatus != 0 or not is_np_rule(quotation.shipping_rule):
+		frappe.throw(_("Choose Nova Poshta delivery in the cart first."))
+	clean = cart.clean_values(frappe.parse_json(values) or {})
+	branch = None
+	if clean["np_branch"]:
+		branch = frappe.db.get_value(
+			"Nova Poshta Branch", clean["np_branch"], ["branch_type", "city", "disabled"], as_dict=True
+		)
+	if not frappe.db.exists("Nova Poshta City", clean["np_city"]):
+		frappe.throw(_("Choose the recipient's city."))
+	try:
+		cart.check_values(clean, branch)
+	except NovaPoshtaError as error:
+		frappe_glue.throw(error)
+	if clean["np_service_type"] == waybill.TO_DOOR:
+		clean["np_branch"] = ""
+	else:
+		clean.update({"np_street": "", "np_house": "", "np_flat": ""})
+	from webshop.webshop.shopping_cart.cart import system_permissions
+
+	quotation.update(clean)
+	quotation.flags.ignore_permissions = True
+	with system_permissions():
+		quotation.save()
+	return _state(quotation)
+
+
+@frappe.whitelist(methods=["GET"])
+@rate_limit(limit=20, seconds=60)
+def estimate():
+	"""The carrier's cost for the cart, as information (the price the buyer pays is the Shipping Rule's)."""
+	if not frappe_glue.enabled():
+		return None
+	quotation = _cart()
+	if not (is_np_rule(quotation.shipping_rule) and quotation.np_city and quotation.np_service_type):
+		return None
+	account = frappe.db.get_value("Nova Poshta Account", {"company": quotation.company, "enabled": 1})
+	if not account:
+		return None
+	account = frappe.get_doc("Nova Poshta Account", account)
+	weight = flt(quotation.total_net_weight) or flt(account.box_weight)
+	service_type = waybill.service_type(account.sender_pickup, quotation.np_service_type)
+	amount = flt(quotation.grand_total)
+	key = cart.estimate_cache_key(account.sender_city, quotation.np_city, weight, service_type, amount)
+	cached = frappe.cache.get_value(key)
+	if cached:
+		return cached
+	try:
+		result = services.estimate(
+			frappe_glue.client_for(account),
+			city_sender=account.sender_city,
+			city_recipient=quotation.np_city,
+			weight=weight,
+			seats=1,
+			cost=amount,
+			service_type=service_type,
+			cargo_type=account.cargo_type,
+			cod_amount=amount,
+		)
+	except NovaPoshtaError:
+		return None
+	frappe.cache.set_value(key, result, expires_in_sec=600)
+	return result
+
+
+def before_quotation_submit(doc, method=None):
+	"""The server-side gate: a shop cart with a Nova Poshta rule is placed only with a city and a branch or address."""
+	if doc.order_type != "Shopping Cart" or not frappe_glue.enabled() or not is_np_rule(doc.shipping_rule):
+		return
+	values = {field: doc.get(field) for field in cart.WRITABLE}
+	if not cart.is_complete(values):
+		frappe.throw(
+			_("Choose the Nova Poshta city and branch (or the delivery address) before placing the order.")
+		)
