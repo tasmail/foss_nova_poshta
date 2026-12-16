@@ -200,12 +200,26 @@ def _payload(doc, account):
 	return waybill.build_save(sender, recipient, shipment)
 
 
+def _latest_shipment(order):
+	"""The newest submitted Nova Poshta shipment of a sales order (through its delivery notes)."""
+	rows = frappe.db.sql(
+		"""select s.name from `tabShipment` s
+		join `tabShipment Delivery Note` r on r.parent = s.name and r.parenttype = 'Shipment'
+		join `tabDelivery Note Item` i on i.parent = r.delivery_note
+		where i.against_sales_order = %s and s.docstatus = 1 and s.service_provider = %s
+		order by s.creation desc, s.name desc limit 1""",
+		(order, NP),
+	)
+	return rows[0][0] if rows else None
+
+
 def _set_on_orders(doc, values):
-	"""The read-only result fields of the shipment's delivery notes and their sales orders (both submitted)."""
+	"""The read-only result fields of the shipment's delivery notes (both submitted), and of their sales orders when
+	this is the order's newest shipment: an order shows its last shipment."""
 	for row in doc.shipment_delivery_note:
 		frappe.db.set_value("Delivery Note", row.delivery_note, values, update_modified=False)
 		order = _order_of_note(row.delivery_note)
-		if order:
+		if order and _latest_shipment(order) == doc.name:
 			frappe.db.set_value("Sales Order", order, values, update_modified=False)
 
 
