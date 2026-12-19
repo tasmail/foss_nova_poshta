@@ -240,7 +240,7 @@ def _set_on_orders(doc, values):
 
 
 def _submitted_notes(filters):
-	names = frappe.get_all(
+	names = frappe.get_list(
 		"Delivery Note",
 		filters=[*filters, ["docstatus", "=", 1], ["is_return", "=", 0]],
 		pluck="name",
@@ -279,7 +279,7 @@ def waybill_target(doctype, name):
 	notes = delivery_notes(doctype, name)
 	if len(notes) != 1:
 		return {"notes": notes}
-	shipment = frappe.get_all(
+	shipment = frappe.get_list(
 		"Shipment",
 		filters=[["Shipment Delivery Note", "delivery_note", "=", notes[0]], ["docstatus", "<", 2]],
 		pluck="name",

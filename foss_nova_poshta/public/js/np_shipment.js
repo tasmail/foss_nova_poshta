@@ -84,19 +84,19 @@
 	// The payment line of the shipment: each invoice of its delivery notes, paid in full or what is still to be paid.
 	function show_payment(frm) {
 		frappe.call({ method: M + "payment_state", args: { shipment: frm.doc.name } }).then((r) => {
-			(r.message || []).forEach((invoice) => {
-				const paid = invoice.outstanding_amount <= 0;
-				frm.dashboard.add_comment(
-					paid
-						? __("Invoice {0} is paid in full.", [invoice.name])
-						: __("Invoice {0}: {1} to be paid.", [
-								invoice.name,
-								format_currency(invoice.outstanding_amount, invoice.currency),
-						  ]),
-					paid ? "green" : "orange",
-					true
-				);
-			});
+			const invoices = r.message || [];
+			if (!invoices.length) return;
+			const lines = invoices.map((invoice) =>
+				invoice.outstanding_amount <= 0
+					? __("Invoice {0} is paid in full.", [invoice.name])
+					: __("Invoice {0}: {1} to be paid.", [
+							invoice.name,
+							format_currency(invoice.outstanding_amount, invoice.currency),
+					  ])
+			);
+			const unpaid = invoices.some((invoice) => invoice.outstanding_amount > 0);
+			// One comment: a second `add_comment` would replace the first.
+			frm.dashboard.add_comment(lines.join("<br>"), unpaid ? "orange" : "green", true);
 		});
 	}
 
