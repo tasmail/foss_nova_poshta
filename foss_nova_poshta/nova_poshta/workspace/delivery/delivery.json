@@ -1,0 +1,71 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"np-header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Delivery</b></span>\",\"col\":12}},{\"id\":\"np-shortcut-0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Shipment\",\"col\":4}},{\"id\":\"np-shortcut-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delivery problems\",\"col\":4}},{\"id\":\"np-shortcut-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Nova Poshta Settings\",\"col\":4}},{\"id\":\"np-shortcut-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Order\",\"col\":4}},{\"id\":\"np-shortcut-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delivery Note\",\"col\":4}},{\"id\":\"np-shortcut-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":4}}]",
+ "creation": "2026-12-19 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "map",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Delivery",
+ "links": [],
+ "modified": "2026-12-19 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nova Poshta",
+ "name": "Delivery",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Shipment",
+   "link_to": "Shipment",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "label": "Delivery problems",
+   "link_to": "Delivery problems",
+   "report_ref_doctype": "Shipment",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "label": "Nova Poshta Settings",
+   "link_to": "Nova Poshta Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Order",
+   "link_to": "Sales Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Delivery Note",
+   "link_to": "Delivery Note",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "type": "DocType"
+  }
+ ],
+ "title": "Delivery"
+}
