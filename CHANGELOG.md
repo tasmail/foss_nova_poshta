@@ -6,6 +6,9 @@
   the Shipment of the document's delivery note or makes one with the stock mapper; the waybill number and status also
   reach the Sales Invoice (field, list column, filter, form line); the Shipment shows whether its invoices are paid.
 
+- The "Delivery" workspace (shipments, delivery problems, settings and the sales documents), the "Delivery problems"
+  report (shipments returned or with a failed delivery attempt) and a hint on every Nova Poshta input field.
+
 - The licence is now AGPL-3.0-or-later; releases published before this change stay under MIT.
 
 - The cart's Nova Poshta cost estimate shows again: the server sends the cost formatted by the site's number format, as a

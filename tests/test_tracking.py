@@ -55,3 +55,19 @@ def test_an_order_number_is_not_a_return_waybill():
 		{"TrackingDocument.getStatusDocuments": {"success": True, "data": [{"Status": "x"}]}}
 	)
 	assert tracking.track(Client(FAKE_KEY, transport=transport), ["1"]) == {}
+
+
+def test_the_delivery_problems_report_lists_returns_and_the_failed_attempt():
+	import json
+	from pathlib import Path
+
+	import foss_nova_poshta
+
+	path = (
+		Path(foss_nova_poshta.__file__).parent / "nova_poshta/report/delivery_problems/delivery_problems.json"
+	)
+	report = json.loads(path.read_text(encoding="utf-8"))
+	assert report["ref_doctype"] == "Shipment" and report["report_type"] == "Report Builder"
+	((doctype, field, op, codes, _),) = json.loads(report["json"])["filters"]
+	assert (doctype, field, op) == ("Shipment", "np_status_code", "in")
+	assert set(codes) == tracking._RETURNED | {"111"}

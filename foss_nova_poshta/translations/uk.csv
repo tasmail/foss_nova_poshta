@@ -155,3 +155,16 @@ Nova Poshta waybill {0}: {1},Накладна Нової Пошти {0}: {1}
 Invoice {0} is paid in full.,Рахунок {0} оплачено повністю.
 Invoice {0}: {1} to be paid.,Рахунок {0}: до сплати {1}.
 Nova Poshta waybill {0},Накладна Нової Пошти {0}
+"Where Nova Poshta delivers: a branch, a parcel locker or the recipient's door.","Куди доставляє Нова Пошта: у відділення, у поштомат або до дверей отримувача."
+"The recipient's city, from the Nova Poshta directory.",Місто отримувача з довідника Нової Пошти.
+A branch or parcel locker of the chosen city.,Відділення або поштомат обраного міста.
+"The recipient's street, for delivery to the door.",Вулиця отримувача для доставки до дверей.
+The house number.,Номер будинку.
+"The flat number, if any.","Номер квартири, якщо є."
+Surname and first name in Ukrainian letters.,Прізвище та ім'я українськими літерами.
+The recipient's mobile phone.,Мобільний телефон отримувача.
+The recipient pays for the goods on receipt; Nova Poshta sends you the money as a transfer.,Отримувач оплачує товар при отриманні; Нова Пошта надсилає вам гроші переказом.
+The recipient pays for the goods on receipt; Nova Poshta pays the money to your bank account. Use this or cash on delivery.,Отримувач оплачує товар при отриманні; Нова Пошта перераховує гроші на ваш банківський рахунок. Оберіть це або накладений платіж.
+Who pays Nova Poshta for the delivery.,Хто платить Новій Пошті за доставку.
+How the delivery is paid to Nova Poshta.,Як оплачується доставка Новій Пошті.
+Delivery problems,Проблеми доставки

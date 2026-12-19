@@ -76,3 +76,9 @@ def test_the_invoice_shows_the_waybill_in_its_list():
 	assert list(fields) == ["np_waybill_number", "np_status"]
 	for field in fields.values():
 		assert field["in_list_view"] == 1 and field["in_standard_filter"] == 1
+
+
+def test_every_shipment_input_field_has_a_hint():
+	fields = by_name("Shipment")
+	for name in (*INPUT_FIELDNAMES, "np_payer", "np_payment_method", "np_cod_amount"):
+		assert fields[name]["description"].endswith(".")
