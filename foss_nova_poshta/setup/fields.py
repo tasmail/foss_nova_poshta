@@ -20,6 +20,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"label": "Delivery",
 			"options": SERVICE_OPTIONS,
 			"insert_after": "np_section",
+			"description": "Where Nova Poshta delivers: a branch, a parcel locker or the recipient's door.",
 			**aos,
 		},
 		{
@@ -28,6 +29,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"label": "City",
 			"options": "Nova Poshta City",
 			"insert_after": "np_service_type",
+			"description": "The recipient's city, from the Nova Poshta directory.",
 			**aos,
 		},
 		{
@@ -36,6 +38,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"label": "Branch or parcel locker",
 			"options": "Nova Poshta Branch",
 			"insert_after": "np_city",
+			"description": "A branch or parcel locker of the chosen city.",
 			"depends_on": "eval:doc.np_service_type && doc.np_service_type != 'To the door'",
 			**aos,
 		},
@@ -44,6 +47,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"fieldtype": "Data",
 			"label": "Street",
 			"insert_after": "np_branch",
+			"description": "The recipient's street, for delivery to the door.",
 			"depends_on": "eval:doc.np_service_type == 'To the door'",
 			**aos,
 		},
@@ -52,6 +56,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"fieldtype": "Data",
 			"label": "House",
 			"insert_after": "np_street",
+			"description": "The house number.",
 			"depends_on": "eval:doc.np_service_type == 'To the door'",
 			**aos,
 		},
@@ -60,6 +65,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"fieldtype": "Data",
 			"label": "Flat",
 			"insert_after": "np_house",
+			"description": "The flat number, if any.",
 			"depends_on": "eval:doc.np_service_type == 'To the door'",
 			**aos,
 		},
@@ -69,6 +75,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"fieldtype": "Data",
 			"label": "Recipient",
 			"insert_after": "np_column",
+			"description": "Surname and first name in Ukrainian letters.",
 			**aos,
 		},
 		{
@@ -76,6 +83,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"fieldtype": "Data",
 			"label": "Recipient phone",
 			"insert_after": "np_recipient_name",
+			"description": "The recipient's mobile phone.",
 			**aos,
 		},
 		{
@@ -84,6 +92,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"label": "Cash on delivery",
 			"default": "1",
 			"insert_after": "np_recipient_phone",
+			"description": "The recipient pays for the goods on receipt; Nova Poshta sends you the money as a transfer.",
 			**aos,
 		},
 		{
@@ -91,6 +100,7 @@ def _input_fields(insert_after, allow_on_submit=0):
 			"fieldtype": "Check",
 			"label": "Payment control",
 			"insert_after": "np_cod",
+			"description": "The recipient pays for the goods on receipt; Nova Poshta pays the money to your bank account. Use this or cash on delivery.",
 			**aos,
 		},
 	]
@@ -141,6 +151,7 @@ def custom_fields():
 			"options": "Recipient\nSender",
 			"default": "Recipient",
 			"insert_after": "np_payment_control",
+			"description": "Who pays Nova Poshta for the delivery.",
 			"allow_on_submit": 1,
 		},
 		{
@@ -150,6 +161,7 @@ def custom_fields():
 			"options": "Cash\nNon-cash",
 			"default": "Cash",
 			"insert_after": "np_payer",
+			"description": "How the delivery is paid to Nova Poshta.",
 			"allow_on_submit": 1,
 		},
 		{

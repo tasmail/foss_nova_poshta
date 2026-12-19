@@ -62,3 +62,9 @@ def test_the_tracking_mail_is_off_and_fires_on_the_waybill_number():
 	assert set(EMAIL_TEMPLATES) == {"Nova Poshta tracking number (uk)", "Nova Poshta tracking number (en)"}
 	for template in EMAIL_TEMPLATES.values():
 		assert "{{ doc.awb_number }}" in template["response"] and "apiKey" not in template["response"]
+
+
+def test_every_shipment_input_field_has_a_hint():
+	fields = by_name("Shipment")
+	for name in (*INPUT_FIELDNAMES, "np_payer", "np_payment_method", "np_cod_amount"):
+		assert fields[name]["description"].endswith(".")
