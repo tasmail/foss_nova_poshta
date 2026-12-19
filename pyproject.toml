@@ -1,6 +1,6 @@
 [project]
 name = "foss_nova_poshta"
-authors = [{ name = "FOSS-On-Line", email = "foss@foss.ua" }]
+authors = [{ name = "Andrii Tkachenko", email = "foss@foss.ua" }]
 description = "Nova Poshta Delivery: Nova Poshta waybills, tracking and shop checkout for ERPNext v15"
 requires-python = ">=3.10"
 readme = "README.md"
