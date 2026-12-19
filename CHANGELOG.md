@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The licence is now AGPL-3.0-or-later; releases published before this change stay under MIT.
+
 - The cart's Nova Poshta cost estimate shows again: the server sends the cost formatted by the site's number format, as a
   website page has no Desk number helpers.
 - The TTN print format's `modified` is bumped, so `bench migrate` loads its new template (Letter Head, one-line

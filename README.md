@@ -84,5 +84,6 @@ in `tests/fixtures/np` are written from the API documentation's examples with fi
 
 ## Licence
 
-MIT, see `LICENSE`. No code is copied from other projects; the app does not reuse any code of the earlier Odoo modules of
+Copyright (c) 2026 FOSS-On-Line. Licensed under the GNU AGPL-3.0-or-later; versions released before this change remain available under the MIT licence they were published with. See `LICENSE`.
+No code is copied from other projects; the app does not reuse any code of the earlier Odoo modules of
 FOSS-On-Line for Nova Poshta, only the knowledge of the public Nova Poshta API.
