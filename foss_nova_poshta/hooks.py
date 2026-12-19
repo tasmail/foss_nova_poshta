@@ -3,7 +3,7 @@ app_title = "Nova Poshta Delivery"
 app_publisher = "FOSS-On-Line"
 app_description = "Nova Poshta Delivery: Nova Poshta waybills, tracking and shop checkout for ERPNext"
 app_email = "foss@foss.ua"
-app_license = "mit"
+app_license = "AGPL-3.0-or-later"
 
 required_apps = ["erpnext"]
 
