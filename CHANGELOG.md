@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- "Delivery > Create waybill" (or "Open waybill N") on the submitted Sales Order, Delivery Note and Sales Invoice opens
+  the Shipment of the document's delivery note or makes one with the stock mapper; the waybill number and status also
+  reach the Sales Invoice (field, list column, filter, form line); the Shipment shows whether its invoices are paid.
+
 - The licence is now AGPL-3.0-or-later; releases published before this change stay under MIT.
 
 - The cart's Nova Poshta cost estimate shows again: the server sends the cost formatted by the site's number format, as a

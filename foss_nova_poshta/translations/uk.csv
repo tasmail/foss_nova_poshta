@@ -149,3 +149,9 @@ Choose how and where Nova Poshta delivers the order.,"Оберіть, як і к
 Payment control needs an amount to collect greater than 0.,Для контролю оплати сума до сплати має бути більшою за 0.
 Too many requests. Try again in a minute.,Забагато запитів. Спробуйте за хвилину.
 Nova Poshta refused the request.,Нова Пошта відхилила запит.
+Open waybill {0},Відкрити накладну {0}
+Create the delivery note first.,Спершу створіть видаткову накладну.
+Nova Poshta waybill {0}: {1},Накладна Нової Пошти {0}: {1}
+Invoice {0} is paid in full.,Рахунок {0} оплачено повністю.
+Invoice {0}: {1} to be paid.,Рахунок {0}: до сплати {1}.
+Nova Poshta waybill {0},Накладна Нової Пошти {0}

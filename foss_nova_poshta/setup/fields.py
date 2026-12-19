@@ -187,6 +187,22 @@ def custom_fields():
 			_result("np_waybill_number", "Nova Poshta waybill", insert_after="lr_date", in_standard_filter=1),
 			_result("np_status", "Nova Poshta status", insert_after="np_waybill_number"),
 		],
+		"Sales Invoice": [
+			_result(
+				"np_waybill_number",
+				"Nova Poshta waybill",
+				insert_after="named_place",
+				in_standard_filter=1,
+				in_list_view=1,
+			),
+			_result(
+				"np_status",
+				"Nova Poshta status",
+				insert_after="np_waybill_number",
+				in_standard_filter=1,
+				in_list_view=1,
+			),
+		],
 	}
 
 

@@ -17,10 +17,13 @@ after_install = "foss_nova_poshta.setup.install.after_install"
 after_migrate = "foss_nova_poshta.setup.install.after_migrate"
 before_uninstall = "foss_nova_poshta.setup.install.before_uninstall"
 
-# The Nova Poshta block of the order forms and the waybill buttons of the Shipment.
+# The Nova Poshta block of the order forms, the waybill buttons of the Shipment and the "Delivery" shortcut of the
+# sales documents.
 doctype_js = {
-	"Sales Order": "public/js/np_order.js",
+	"Sales Order": ["public/js/np_order.js", "public/js/np_sales_doc.js"],
 	"Quotation": "public/js/np_order.js",
+	"Delivery Note": "public/js/np_sales_doc.js",
+	"Sales Invoice": "public/js/np_sales_doc.js",
 	"Shipment": "public/js/np_shipment.js",
 }
 
