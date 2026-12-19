@@ -18,7 +18,14 @@ def by_name(doctype):
 
 
 def test_the_doctypes_that_get_fields():
-	assert set(custom_fields()) == {"Sales Order", "Quotation", "Shipping Rule", "Shipment", "Delivery Note"}
+	assert set(custom_fields()) == {
+		"Sales Order",
+		"Quotation",
+		"Shipping Rule",
+		"Shipment",
+		"Delivery Note",
+		"Sales Invoice",
+	}
 
 
 def test_every_field_has_the_prefix_and_a_place():
@@ -32,7 +39,7 @@ def test_input_fields_are_copied_and_result_fields_are_not():
 		fields = by_name(doctype)
 		for name in INPUT_FIELDNAMES:
 			assert not fields[name].get("no_copy")
-	for doctype in ("Sales Order", "Shipment", "Delivery Note"):
+	for doctype in ("Sales Order", "Shipment", "Delivery Note", "Sales Invoice"):
 		for name, field in by_name(doctype).items():
 			if name in RESULTS:
 				assert field["no_copy"] == 1 and field["read_only"] == 1 and field["allow_on_submit"] == 1
@@ -62,6 +69,13 @@ def test_the_tracking_mail_is_off_and_fires_on_the_waybill_number():
 	assert set(EMAIL_TEMPLATES) == {"Nova Poshta tracking number (uk)", "Nova Poshta tracking number (en)"}
 	for template in EMAIL_TEMPLATES.values():
 		assert "{{ doc.awb_number }}" in template["response"] and "apiKey" not in template["response"]
+
+
+def test_the_invoice_shows_the_waybill_in_its_list():
+	fields = by_name("Sales Invoice")
+	assert list(fields) == ["np_waybill_number", "np_status"]
+	for field in fields.values():
+		assert field["in_list_view"] == 1 and field["in_standard_filter"] == 1
 
 
 def test_every_shipment_input_field_has_a_hint():

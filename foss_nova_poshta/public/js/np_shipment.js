@@ -81,6 +81,25 @@
 		}
 	}
 
+	// The payment line of the shipment: each invoice of its delivery notes, paid in full or what is still to be paid.
+	function show_payment(frm) {
+		frappe.call({ method: M + "payment_state", args: { shipment: frm.doc.name } }).then((r) => {
+			const invoices = r.message || [];
+			if (!invoices.length) return;
+			const lines = invoices.map((invoice) =>
+				invoice.outstanding_amount <= 0
+					? __("Invoice {0} is paid in full.", [invoice.name])
+					: __("Invoice {0}: {1} to be paid.", [
+							invoice.name,
+							format_currency(invoice.outstanding_amount, invoice.currency),
+					  ])
+			);
+			const unpaid = invoices.some((invoice) => invoice.outstanding_amount > 0);
+			// One comment: a second `add_comment` would replace the first.
+			frm.dashboard.add_comment(lines.join("<br>"), unpaid ? "orange" : "green", true);
+		});
+	}
+
 	frappe.ui.form.on("Shipment", {
 		setup(frm) {
 			frm.set_query("np_branch", () => ({
@@ -101,6 +120,7 @@
 			const np = frm.doc.service_provider === "Nova Poshta";
 			frm.toggle_display("np_section", np || frm.doc.docstatus === 0);
 			if (!np || frm.doc.docstatus !== 1) return;
+			show_payment(frm);
 			// No Nova Poshta button while the app is switched off in Nova Poshta Settings.
 			frappe.db.get_single_value("Nova Poshta Settings", "enabled").then((on) => on && add_buttons(frm));
 		},

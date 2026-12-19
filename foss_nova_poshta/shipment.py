@@ -213,14 +213,98 @@ def _latest_shipment(order):
 	return rows[0][0] if rows else None
 
 
+def _invoices(field, values):
+	"""The submitted sales invoices (not returns) with an item row whose `field` is one of `values`."""
+	if not values:
+		return []
+	names = frappe.get_all(
+		"Sales Invoice",
+		filters=[["Sales Invoice Item", field, "in", values], ["docstatus", "=", 1], ["is_return", "=", 0]],
+		pluck="name",
+	)
+	return list(dict.fromkeys(names))
+
+
 def _set_on_orders(doc, values):
-	"""The read-only result fields of the shipment's delivery notes (both submitted), and of their sales orders when
-	this is the order's newest shipment: an order shows its last shipment."""
+	"""The read-only result fields of the shipment's delivery notes and their invoices (all submitted), and of their
+	sales orders and the orders' invoices when this is the order's newest shipment: an order shows its last shipment."""
 	for row in doc.shipment_delivery_note:
 		frappe.db.set_value("Delivery Note", row.delivery_note, values, update_modified=False)
+		invoices = set(_invoices("delivery_note", [row.delivery_note]))
 		order = _order_of_note(row.delivery_note)
 		if order and _latest_shipment(order) == doc.name:
 			frappe.db.set_value("Sales Order", order, values, update_modified=False)
+			invoices.update(_invoices("sales_order", [order]))
+		for invoice in invoices:
+			frappe.db.set_value("Sales Invoice", invoice, values, update_modified=False)
+
+
+def _submitted_notes(filters):
+	names = frappe.get_list(
+		"Delivery Note",
+		filters=[*filters, ["docstatus", "=", 1], ["is_return", "=", 0]],
+		pluck="name",
+		order_by="`tabDelivery Note`.name asc",
+	)
+	return list(dict.fromkeys(names))
+
+
+def delivery_notes(doctype, name):
+	"""The submitted delivery notes of a sales document: on an invoice those of its rows, else those of its orders."""
+	if doctype == "Delivery Note":
+		return _submitted_notes([["name", "=", name]])
+	orders = [name]
+	if doctype == "Sales Invoice":
+		rows = frappe.get_all(
+			"Sales Invoice Item",
+			filters={"parent": name, "parenttype": "Sales Invoice"},
+			fields=["delivery_note", "sales_order"],
+		)
+		notes = [r.delivery_note for r in rows if r.delivery_note]
+		if notes:
+			return _submitted_notes([["name", "in", notes]])
+		orders = [r.sales_order for r in rows if r.sales_order]
+	if not orders:
+		return []
+	return _submitted_notes([["Delivery Note Item", "against_sales_order", "in", orders]])
+
+
+@frappe.whitelist()
+def waybill_target(doctype, name):
+	"""Where "Create waybill" of a sales document goes: the shipment of its one delivery note, that note (a new
+	shipment is made from it), or the list of its notes when there are several or none."""
+	if doctype not in ("Sales Order", "Delivery Note", "Sales Invoice"):
+		frappe.throw(_("Unknown document."))
+	frappe.has_permission(doctype, "read", name, throw=True)
+	notes = delivery_notes(doctype, name)
+	if len(notes) != 1:
+		return {"notes": notes}
+	shipment = frappe.get_list(
+		"Shipment",
+		filters=[["Shipment Delivery Note", "delivery_note", "=", notes[0]], ["docstatus", "<", 2]],
+		pluck="name",
+		order_by="`tabShipment`.creation desc",
+		limit=1,
+	)
+	return {"shipment": shipment[0]} if shipment else {"delivery_note": notes[0]}
+
+
+@frappe.whitelist()
+def payment_state(shipment):
+	"""The invoices of the shipment's delivery notes and orders with what is still to be paid, for the form's line."""
+	doc = frappe.get_doc("Shipment", shipment)
+	frappe.has_permission("Shipment", "read", doc, throw=True)
+	notes = [row.delivery_note for row in doc.shipment_delivery_note]
+	orders = [o for o in {_order_of_note(n) for n in notes} if o]
+	invoices = set(_invoices("delivery_note", notes)) | set(_invoices("sales_order", orders))
+	if not invoices or not frappe.has_permission("Sales Invoice", "read"):
+		return []
+	return frappe.get_list(
+		"Sales Invoice",
+		filters={"name": ["in", sorted(invoices)]},
+		fields=["name", "outstanding_amount", "currency"],
+		order_by="name asc",
+	)
 
 
 @frappe.whitelist()

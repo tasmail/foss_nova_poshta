@@ -204,3 +204,92 @@ def test_a_sales_user_gets_the_account_order_defaults(ready):
 	assert order_defaults("Sales Order", world.COMPANY) == {"payment_control": 1}
 	with pytest.raises(frappe.PermissionError):
 		order_defaults("Nova Poshta Account", world.COMPANY)
+
+
+def _invoice(source):
+	"""A submitted Sales Invoice made by the standard mapper from a delivery note or a sales order."""
+	if source.doctype == "Delivery Note":
+		from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_invoice
+	else:
+		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
+	doc = make_sales_invoice(source.name)
+	doc.insert(ignore_permissions=True)
+	doc.submit()
+	return doc
+
+
+def test_the_shortcut_finds_the_delivery_note_and_its_shipment(ready):
+	order = world.sales_order()
+	assert np_shipment.waybill_target("Sales Order", order.name) == {"notes": []}
+	note = world.delivery_note(order)
+	invoice = _invoice(note)
+	for doctype, name in (
+		("Sales Order", order.name),
+		("Delivery Note", note.name),
+		("Sales Invoice", invoice.name),
+	):
+		assert np_shipment.waybill_target(doctype, name) == {"delivery_note": note.name}
+
+	ship = world.shipment(note)
+	assert ship.service_provider == "Nova Poshta" and ship.np_branch == world.BRANCH_B
+	assert np_shipment.waybill_target("Sales Invoice", invoice.name) == {"shipment": ship.name}
+	np_shipment.create_waybill(ship.name)
+	assert frappe.db.get_value("Sales Invoice", invoice.name, "np_waybill_number") == "20400000000001"
+	(state,) = np_shipment.payment_state(ship.name)
+	assert state.name == invoice.name and state.outstanding_amount == 1000
+	np_shipment.delete_waybill(ship.name)
+	assert not frappe.db.get_value("Sales Invoice", invoice.name, "np_waybill_number")
+
+	second = world.delivery_note(world.sales_order())
+	frappe.db.set_value("Delivery Note Item", {"parent": second.name}, "against_sales_order", order.name)
+	assert np_shipment.waybill_target("Sales Order", order.name) == {
+		"notes": sorted([note.name, second.name])
+	}
+	with pytest.raises(frappe.ValidationError, match="Unknown document"):
+		np_shipment.waybill_target("Quotation", order.name)
+
+
+def test_an_invoice_of_the_order_finds_its_notes_and_gets_the_waybill(ready):
+	order = world.sales_order()
+	invoice = _invoice(order)
+	note = world.delivery_note(order)
+	assert np_shipment.waybill_target("Sales Invoice", invoice.name) == {"delivery_note": note.name}
+	ship = world.shipment(note)
+	np_shipment.create_waybill(ship.name)
+	assert frappe.db.get_value("Sales Invoice", invoice.name, "np_waybill_number") == "20400000000001"
+	assert [row.name for row in np_shipment.payment_state(ship.name)] == [invoice.name]
+
+
+def test_returns_are_not_delivery_notes_or_invoices_of_the_waybill(ready):
+	from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return as return_invoice
+	from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_return as return_note
+
+	order = world.sales_order()
+	note = world.delivery_note(order)
+	invoice = _invoice(note)
+	for make, source in ((return_note, note), (return_invoice, invoice)):
+		doc = make(source.name)
+		doc.insert(ignore_permissions=True)
+		doc.submit()
+		if doc.doctype == "Sales Invoice":
+			credit = doc.name
+	assert np_shipment.waybill_target("Sales Order", order.name) == {"delivery_note": note.name}
+	ship = world.shipment(note)
+	np_shipment.create_waybill(ship.name)
+	assert not frappe.db.get_value("Sales Invoice", credit, "np_waybill_number")
+	assert [row.name for row in np_shipment.payment_state(ship.name)] == [invoice.name]
+
+
+def test_an_older_shipment_does_not_overwrite_the_order_invoice(ready):
+	from foss_nova_poshta import tracking as np_tracking
+
+	order = world.sales_order(rate=500, items_qty=2)
+	invoice = _invoice(order)
+	older = world.shipment(world.delivery_note(order, qty=1))
+	newer = world.shipment(world.delivery_note(order, qty=1))
+	np_shipment.create_waybill(newer.name)
+	assert frappe.db.get_value("Sales Invoice", invoice.name, "np_waybill_number") == "20400000000001"
+	np_tracking.apply(frappe.get_doc("Shipment", older.name), {"code": "5", "text": "Older"})
+	np_tracking.apply(frappe.get_doc("Shipment", newer.name), {"code": "5", "text": "Newer"})
+	np_tracking.apply(frappe.get_doc("Shipment", older.name), {"code": "5", "text": "Older"})
+	assert frappe.db.get_value("Sales Invoice", invoice.name, "np_status") == "Newer"

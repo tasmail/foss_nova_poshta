@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- "Delivery > Create waybill" (or "Open waybill N") on the submitted Sales Order, Delivery Note and Sales Invoice opens
+  the Shipment of the document's delivery note or makes one with the stock mapper; the waybill number and status also
+  reach the Sales Invoice (field, list column, filter, form line); the Shipment shows whether its invoices are paid.
+
 - The "Delivery" workspace (shipments, delivery problems, settings and the sales documents), the "Delivery problems"
   report (shipments returned or with a failed delivery attempt) and a hint on every Nova Poshta input field.
 

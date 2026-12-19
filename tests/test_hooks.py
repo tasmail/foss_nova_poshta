@@ -31,3 +31,9 @@ def test_the_cart_block_plugs_into_shop_delivery():
 		}
 	]
 	assert not hasattr(hooks, "update_website_context") and "Quotation" not in hooks.doc_events
+
+
+def test_the_delivery_shortcut_is_on_the_three_sales_documents():
+	for doctype in ("Sales Order", "Delivery Note", "Sales Invoice"):
+		scripts = hooks.doctype_js[doctype]
+		assert "public/js/np_sales_doc.js" in (scripts if isinstance(scripts, list) else [scripts])
