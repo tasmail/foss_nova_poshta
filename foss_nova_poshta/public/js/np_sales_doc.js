@@ -39,7 +39,7 @@
 		}
 		if (frm.doc.docstatus !== 1 || frm.doc.is_return) return;
 		// No button while the app is switched off in Nova Poshta Settings.
-		frappe.db.get_single_value("Nova Poshta Settings", "enabled").then((on) => {
+		frappe.xcall("foss_nova_poshta.frappe_glue.is_enabled").then((on) => {
 			if (!on) return;
 			const label = frm.doc.np_waybill_number
 				? __("Open waybill {0}", [frm.doc.np_waybill_number])

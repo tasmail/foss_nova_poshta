@@ -187,6 +187,18 @@ def test_the_form_prefill_gives_the_values_to_allowed_users_only(ready):
 		np_shipment.prefill(frappe.as_json(draft.as_dict()))
 
 
+def test_a_sales_user_sees_the_switch_but_not_the_settings():
+	from frappe.client import get_single_value
+
+	from foss_nova_poshta import frappe_glue
+
+	enable()
+	frappe.set_user(make_user("np-sales-user@example.com", ["Sales User"]))
+	assert frappe_glue.is_enabled in frappe.whitelisted and frappe_glue.is_enabled() is True
+	with pytest.raises(frappe.PermissionError):
+		get_single_value("Nova Poshta Settings", "enabled")
+
+
 def test_a_user_without_the_right_is_refused(ready):
 	ship = world.shipment(world.delivery_note(world.sales_order()))
 	frappe.set_user(make_user("np-stock-user@example.com", ["Stock User"]))

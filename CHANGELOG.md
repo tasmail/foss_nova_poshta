@@ -18,6 +18,8 @@
 - Fixes from QA: the cart block's texts come translated from the server (a website page has no app translations), its
   fields have visible labels, and a carrier error no longer starts with an untranslated "Nova Poshta: ". The TTN
   prints the site's Letter Head, header and footer (hidden by "No Letterhead"), and its addresses without empty parts.
+- A user without the right to read Nova Poshta Settings (a Sales User, a Stock User) no longer gets a permission error
+  on every submitted sales document and Shipment: the forms ask the server only whether Nova Poshta is switched on.
 
 - M6: the Print Format "Товарно-транспортна накладна" of the Delivery Note.
 

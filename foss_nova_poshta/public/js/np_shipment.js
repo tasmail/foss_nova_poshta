@@ -122,7 +122,7 @@
 			if (!np || frm.doc.docstatus !== 1) return;
 			show_payment(frm);
 			// No Nova Poshta button while the app is switched off in Nova Poshta Settings.
-			frappe.db.get_single_value("Nova Poshta Settings", "enabled").then((on) => on && add_buttons(frm));
+			frappe.xcall("foss_nova_poshta.frappe_glue.is_enabled").then((on) => on && add_buttons(frm));
 		},
 		np_city(frm) {
 			frm.set_value("np_branch", "");
