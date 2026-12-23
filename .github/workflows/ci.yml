@@ -31,7 +31,7 @@ jobs:
   # The files that import Frappe (the DocTypes, the jobs, the Desk methods) run here on a real bench with ERPNext, MariaDB
   # and Redis, against a fake Nova Poshta transport: no request leaves the runner and no key is used. The passwords below
   # belong to throwaway service containers of this job and protect nothing.
-  # Twice: on a site with ERPNext only (the app must work without the shop) and with the shop (Webshop version-15 and the
+  # Twice: on a site with ERPNext only (the app must work without the shop) and with the shop (Webshop and the
   # Shop Delivery app, which hosts the cart block).
   integration:
     name: integration (Frappe ${{ matrix.frappe }}, ${{ matrix.site }})

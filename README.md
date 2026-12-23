@@ -1,6 +1,6 @@
 # foss_nova_poshta
 
-Nova Poshta Delivery («Доставка Новою Поштою»): a Frappe/ERPNext v15 app that sends orders with Nova Poshta from the
+Nova Poshta Delivery («Доставка Новою Поштою»): a Frappe/ERPNext v15 and v16 app that sends orders with Nova Poshta from the
 standard ERPNext documents.
 
 ## What it does
@@ -75,7 +75,7 @@ How to check it on a test site: `docs/qa-test.md`.
 
 ## Development
 
-Frappe and ERPNext v15 only. Unit tests need no bench: `pip install ruff==0.17.3 pytest==9.2.0 pytest-cov==7.1.0 tomli requests`,
+Frappe and ERPNext v15 and v16. Unit tests need no bench: `pip install ruff==0.17.3 pytest==9.2.0 pytest-cov==7.1.0 tomli requests`,
 then `ruff check . && ruff format --check . && pytest --cov`. `tests/integration` runs in CI on a real bench (Frappe and
 ERPNext 15, MariaDB, Redis) against a fake Nova Poshta transport; on your own throwaway site: `NP_SITE=<site>
 NP_SITES_PATH=<bench>/sites python -m pytest apps/foss_nova_poshta/tests/integration` from the `sites` folder. The answers
