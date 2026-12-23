@@ -5,7 +5,7 @@ Rules for AI coding agents and humans working in this repository. The plan of th
 
 ## Scope and status
 
-The app adds Nova Poshta delivery to ERPNext v15 on top of the standard documents: the Shipment carries the waybill, the
+The app adds Nova Poshta delivery to ERPNext v15 and v16 on top of the standard documents: the Shipment carries the waybill, the
 Sales Order, Quotation, Delivery Note and Shipping Rule get a few custom fields, the carrier's PDFs are attached files,
 the tracking mail is a standard Notification. The only DocTypes of the app are its settings, one account per Company and
 the carrier's directories (cities and branches). The work goes in milestones M1 to M6 of the plan, one pull request each.
@@ -41,7 +41,7 @@ merged or closed branch.
 
 ## Code conventions
 
-- Frappe v15 and ERPNext v15 only, flit, Python `>=3.10`; `dependencies = []` in `pyproject.toml`.
+- Frappe and ERPNext v15 and v16, flit, Python `>=3.10`; `dependencies = []` in `pyproject.toml`.
 - **Tabs**, line length 110 (`ruff format`).
 - Commit messages: one imperative English sentence without a prefix ("Add ...", "Fix ..."), one logical change per commit.
 - Logic lives in `foss_nova_poshta/np_api/`, which never imports Frappe: the client with an injectable transport, the payload
