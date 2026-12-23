@@ -14,6 +14,12 @@ def enabled():
 	return bool(frappe.db.get_single_value("Nova Poshta Settings", "enabled"))
 
 
+@frappe.whitelist()
+def is_enabled():
+	"""Only the on/off switch for the Desk buttons: the settings themselves stay readable by their roles only."""
+	return enabled()
+
+
 def require_enabled():
 	if not enabled():
 		frappe.throw(_("Nova Poshta is switched off in Nova Poshta Settings."))
