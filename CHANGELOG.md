@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Frappe 16: the "Delivery" workspace is on the ERPNext rail (a `Dock` mounted on ERPNext); uninstall removes it.
+
 - "Delivery > Create waybill" (or "Open waybill N") on the submitted Sales Order, Delivery Note and Sales Invoice opens
   the Shipment of the document's delivery note or makes one with the stock mapper; the waybill number and status also
   reach the Sales Invoice (field, list column, filter, form line); the Shipment shows whether its invoices are paid.

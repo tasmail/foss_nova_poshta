@@ -36,4 +36,16 @@ def before_uninstall():
 			name = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": field["fieldname"]})
 			if name:
 				frappe.delete_doc("Custom Field", name, ignore_permissions=True, force=True)
+	remove_dock()
 	frappe.clear_cache()
+
+
+def remove_dock():
+	"""Drop the app's `Dock` (Frappe 16 only) and every dock row that names its module."""
+	if not frappe.db.exists("DocType", "Dock"):
+		return
+	from frappe.desk.doctype.dock.dock import remove_sidebar_rows
+
+	for name in frappe.get_all("Dock", filters={"app": "foss_nova_poshta"}, pluck="name"):
+		frappe.delete_doc("Dock", name, ignore_permissions=True, force=True)
+	remove_sidebar_rows("Nova Poshta")
