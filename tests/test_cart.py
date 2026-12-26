@@ -96,7 +96,13 @@ def test_every_text_of_the_cart_script_is_sent_translated():
 	used = set(re.findall(r'\b(?:t|field)\(\s*"([^"]+)"', script))
 	assert used == set(cart.CART_TEXTS)
 	translated = {row[0] for row in csv.reader((app / "translations" / "uk.csv").open(encoding="utf-8"))}
-	assert set(cart.CART_TEXTS) <= translated
+	assert set(cart.CART_TEXTS) <= translated | STANDARD
+	assert not translated & STANDARD
+
+
+# Texts of the cart script that Frappe or ERPNext translate: our file must not give them another value
+# (tests/integration/test_translations.py).
+STANDARD = {"City", "Recipient"}
 
 
 def test_the_cart_script_uses_no_desk_only_helper():
