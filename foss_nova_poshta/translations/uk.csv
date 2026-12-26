@@ -10,7 +10,6 @@ Update directories now,Оновити довідники зараз
 "While off, no Nova Poshta job runs and the Nova Poshta buttons do nothing.","Поки вимкнено, Нова Пошта не оновлюється і її кнопки не діють."
 API key,API-ключ
 "The key of your Nova Poshta business account. It stays on the server.","Ключ вашого бізнес-кабінету Нової Пошти. Він зберігається лише на сервері."
-Sender,Відправник
 Load sender from Nova Poshta,Завантажити відправника з Нової Пошти
 Contact person,Контактна особа
 Sender phone,Телефон відправника
@@ -20,16 +19,12 @@ From the address,З адреси
 Sender city,Місто відправника
 Sender branch,Відділення відправника
 Sender address,Адреса відправника
-Defaults,Типові значення
 Delivery paid by,Доставку оплачує
-Recipient,Одержувач
 Payment method,Спосіб оплати
-Cash,Готівка
 Non-cash,Безготівково
 Cargo type,Тип вантажу
 Parcel,Посилка
 Cargo,Вантаж
-Documents,Документи
 Pallet,Палети
 TiresWheels,Шини та диски
 Description of contents,Опис вмісту
@@ -38,9 +33,6 @@ Payment control instead of cash on delivery,Контроль оплати зам
 "Box length, cm","Довжина коробки, см"
 "Box height, cm","Висота коробки, см"
 "Box weight, kg","Вага коробки, кг"
-Pickup from,Забір з
-Pickup to,Забір до
-City,Місто
 Region,Область
 Settlement type,Тип населеного пункту
 Branch,Відділення
@@ -62,7 +54,6 @@ The chosen sender does not belong to this key.,Обраний відправни
 "The sender's Nova Poshta branch was not found. Check that the branch is open and choose another one if it is not.","Відділення відправника Нової Пошти не знайдено. Перевірте, чи працює відділення, і за потреби оберіть інше."
 "The recipient's Nova Poshta branch was not found. Check that the branch is open and choose another one if it is not.","Відділення одержувача Нової Пошти не знайдено. Перевірте, чи працює відділення, і за потреби оберіть інше."
 "Nova Poshta does not answer now. Nothing was changed; try again in a few minutes.","Нова Пошта зараз не відповідає. Нічого не змінено; спробуйте ще раз за кілька хвилин."
-Delivery,Доставка
 Delivery type,Спосіб доставки
 To branch,До відділення
 To parcel locker,До поштомата
@@ -84,7 +75,6 @@ Nova Poshta delivery,Доставка Новою Поштою
 Orders with this rule are sent with Nova Poshta and ask for a city and a branch.,"Замовлення з цим правилом відправляються Новою Поштою, для них потрібні місто і відділення."
 Nova Poshta waybill,Накладна Нової Пошти
 Nova Poshta status,Статус Нової Пошти
-Goods,Товари
 "The delivery notes of this shipment go to different Nova Poshta recipients: make one shipment per recipient.","Видаткові накладні цього відправлення адресовані різним одержувачам: створіть окреме відправлення для кожного одержувача."
 "Choose either cash on delivery or payment control, not both.","Оберіть накладений платіж або контроль оплати, не обидва."
 "This shipment has a Nova Poshta waybill: delete the waybill first to change the delivery.","Для цього відправлення вже є накладна Нової Пошти: щоб змінити доставку, спершу видаліть накладну."
